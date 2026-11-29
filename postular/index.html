@@ -305,12 +305,11 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
 
         <div class="cost">
           <p class="cost-label">Costo simbólico</p>
-          <p class="cost-text"><strong>$25.000 CLP por sesión</strong>, solo para materiales. El diseño y el tatuaje no se cobran.</p>
+          <p class="cost-text"><strong>$25.000 CLP por sesión</strong>, solo para materiales.</p>
         </div>
 
         <input type="text" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
-        <label class="check"><input type="checkbox" id="precio"><span>Estoy <strong>de acuerdo</strong> con el aporte para materiales.</span></label>
         <label class="check"><input type="checkbox" id="autoriza"><span><strong>Autorizo</strong> que se muestre el proceso y que se grabe contenido (fotos y video) para portafolio y redes.</span></label>
         <label class="check"><input type="checkbox" id="mayor"><span>Soy <strong>mayor de 18 años</strong>.</span></label>
 
@@ -447,7 +446,6 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     if (!nombre) return fail('Escribe tu nombre.');
     if (waDigits.length < 8) return fail('Escribe tu número de WhatsApp.');
     if (!/^[A-Za-z0-9._]{1,30}$/.test(igHandle)) return fail('Escribe tu usuario de Instagram, por ejemplo @usuario.');
-    if (!document.getElementById('precio').checked) return fail('Necesito que estés de acuerdo con el aporte para materiales.');
     if (!document.getElementById('autoriza').checked) return fail('Necesito tu autorización para mostrar el proceso y grabar contenido.');
     if (!document.getElementById('mayor').checked) return fail('Debes ser mayor de 18 años para postular.');
     if (!answers.direccion || !answers.zona || !answers.tiempo || answers.tiempo === 'poca') return fail('Revisa tus respuestas anteriores: este proyecto requiere disponibilidad para varias sesiones.');
@@ -472,7 +470,6 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
       participacion_label: direccionCopy[dir] || '',
       zona: answers.zona,
       tiempo_libre: answers.tiempo,
-      acepta_precio_simbolico: 'si',
       autoriza_registro: 'si',
       mayor_18: 'si',
       fecha: new Date().toISOString()
