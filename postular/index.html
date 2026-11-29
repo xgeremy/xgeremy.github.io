@@ -3,10 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Postular — Proyectos de portafolio | XGEREMY™</title>
-<meta name="description" content="3 cupos para brazo o pierna completa. Diseños de portafolio, 3 a 5 sesiones. Postula en Viña del Mar / Valparaíso.">
+<title>Postular — 3 cupos de portafolio | XGEREMY™</title>
+<meta name="description" content="3 cupos de brazo o pierna completa a costo simbólico para actualizar mi portafolio y dirigir mi nueva identidad visual. Viña del Mar / Valparaíso.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://xgeremy.work/postular">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xgeremy.work/postular">
+<meta property="og:title" content="Postular — 3 cupos de portafolio | XGEREMY™">
+<meta property="og:description" content="3 cupos de brazo o pierna completa a costo simbólico para actualizar mi portafolio y dirigir mi nueva identidad visual.">
+<meta property="og:image" content="https://xgeremy.work/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="https://i.imgur.com/cFOFY4I.png">
 <style>
 :root{
@@ -20,33 +26,40 @@
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg)}
+html{background:var(--bg)}
 body{
   font-family:var(--font);background:var(--bg);color:var(--text);
-  overflow:hidden;height:100dvh;letter-spacing:-.02em;
+  overflow:hidden;height:100vh;height:100dvh;letter-spacing:-.02em;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   -webkit-tap-highlight-color:transparent;
 }
+a{color:inherit}
+h1,h2{outline:none}
 
 #progress-track{position:fixed;top:0;left:0;width:100%;height:2px;background:rgba(0,0,0,.06);z-index:9999}
 #progress-fill{height:100%;width:0%;background:var(--text);transition:width .5s cubic-bezier(.4,0,.2,1)}
 
 a.back-link{
-  position:fixed;top:max(20px,env(safe-area-inset-top));left:24px;z-index:9999;
+  position:fixed;top:max(14px,env(safe-area-inset-top));left:24px;z-index:9999;
+  display:flex;align-items:center;min-height:44px;
   color:var(--text);text-decoration:none;font-size:13px;font-weight:700;
   letter-spacing:.08em;text-transform:uppercase;opacity:.55;transition:opacity .25s;
 }
 a.back-link:hover{opacity:1}
 
-#stage{position:relative;width:100%;height:100dvh}
+#stage{position:relative;width:100%;height:100vh;height:100dvh}
 .screen{
   position:absolute;inset:0;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;text-align:center;
-  padding:0 28px;opacity:0;pointer-events:none;
+  text-align:center;
+  padding:calc(64px + env(safe-area-inset-top,0px)) 28px calc(96px + env(safe-area-inset-bottom,0px));
+  opacity:0;pointer-events:none;visibility:hidden;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
 }
-.screen.active{opacity:1;pointer-events:all}
-.screen-inner{max-width:440px;width:100%}
-.screen.q .screen-inner{text-align:left}
+.screen.active{opacity:1;pointer-events:all;visibility:visible}
+/* margin:auto centra cuando cabe y permite scroll cuando es más alto que la pantalla */
+.screen-inner{max-width:440px;width:100%;margin:auto}
+.screen.q .screen-inner,.screen.intro .screen-inner{text-align:left}
+.screen.intro .screen-inner{max-width:480px}
 
 .a-item{opacity:0;transform:translateY(16px)}
 .screen.active .a-item{animation:fadeInUp .7s var(--ease) forwards}
@@ -56,7 +69,7 @@ a.back-link:hover{opacity:1}
 .screen.active .a-4{animation-delay:.3s}
 @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
 
-.step-num{
+.step-num,.kicker{
   font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
   color:var(--text-3);margin-bottom:18px;
 }
@@ -68,35 +81,39 @@ a.back-link:hover{opacity:1}
   font-size:15px;font-weight:400;color:var(--text-2);line-height:1.5;
   margin-bottom:28px;letter-spacing:-.015em;
 }
+.q-sub strong{color:var(--text);font-weight:600}
 
 .options{display:flex;flex-direction:column;width:100%}
 .opt{
-  display:flex;align-items:center;gap:14px;padding:15px 2px;
+  display:flex;align-items:center;gap:14px;padding:15px 2px;min-height:52px;
   background:none;border:none;border-bottom:1px solid var(--border);
   cursor:pointer;font-family:var(--font);font-size:16px;font-weight:400;
   letter-spacing:-.015em;color:var(--text-2);text-align:left;width:100%;
   transition:color .25s,padding-left .25s;
 }
-.opt:hover{color:var(--text);padding-left:6px}
-.opt.selected{color:var(--text);font-weight:700}
 .opt .letter{font-size:12px;font-weight:700;color:var(--text-3);min-width:16px;transition:color .25s}
+.opt.selected{color:var(--text);font-weight:700}
 .opt.selected .letter{color:var(--accent)}
+@media (hover:hover) and (pointer:fine){
+  .opt:hover{color:var(--text);padding-left:6px}
+}
 
-/* Freedom: 5 soft pills + visual meter */
-.meter{
-  height:3px;background:var(--border);border-radius:3px;margin:8px 0 22px;overflow:hidden;
+.meter{height:3px;background:var(--border);border-radius:3px;margin:8px 0 22px;overflow:hidden}
+.meter > i{display:block;height:100%;width:0%;background:var(--text);border-radius:3px;transition:width .45s var(--ease)}
+
+/* mensaje que reemplaza al alert() */
+.gate{
+  display:none;margin-top:20px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;
+  font-size:14px;line-height:1.5;color:var(--text-2);background:#fafafa;text-align:left;
 }
-.meter > i{
-  display:block;height:100%;width:20%;background:var(--text);
-  border-radius:3px;transition:width .45s var(--ease);
-}
-.freedom-opts .opt{border-bottom-color:var(--border)}
+.gate.show{display:block}
+.gate a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 input.line,textarea.line{
-  width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);border-radius:0;
   color:var(--text);font-family:var(--font);font-size:17px;font-weight:400;
   letter-spacing:-.015em;padding:12px 2px;outline:none;transition:border-color .3s;
-  margin-bottom:22px;
+  margin-bottom:22px;-webkit-appearance:none;appearance:none;
 }
 textarea.line{min-height:84px;resize:none;line-height:1.45;font-size:16px}
 input.line:focus,textarea.line:focus{border-color:var(--text)}
@@ -106,85 +123,141 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
   color:var(--text-3);margin-bottom:6px;text-align:left;
 }
 
-.intro-title{
-  font-size:clamp(28px,7vw,42px);font-weight:700;letter-spacing:-.04em;
-  line-height:1.1;margin-bottom:14px;
+/* checkbox */
+.check{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px;cursor:pointer;text-align:left;font-size:14px;line-height:1.45;color:var(--text-2)}
+.check input{
+  -webkit-appearance:none;appearance:none;flex:0 0 22px;width:22px;height:22px;margin-top:1px;
+  border:1.5px solid rgba(0,0,0,.3);border-radius:6px;background:#fff;cursor:pointer;
+  display:grid;place-content:center;transition:background .2s,border-color .2s;
 }
+.check input::after{
+  content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) scale(0);transition:transform .15s;margin-top:-2px;
+}
+.check input:checked{background:var(--text);border-color:var(--text)}
+.check input:checked::after{transform:rotate(-45deg) scale(1)}
+.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check span strong{color:var(--text);font-weight:600}
+
+.intro-title{
+  font-size:clamp(30px,8vw,44px);font-weight:700;letter-spacing:-.04em;
+  line-height:1.08;margin-bottom:14px;
+}
+.screen:not(.intro) .intro-title{margin-bottom:14px}
 .intro-sub{
   font-size:16px;font-weight:400;color:var(--text-2);line-height:1.55;
-  letter-spacing:-.015em;margin-bottom:36px;
+  letter-spacing:-.015em;margin-bottom:28px;
 }
+.intro-sub strong{color:var(--text);font-weight:600}
 
-.previews{
-  display:flex;justify-content:center;gap:8px;margin-bottom:28px;
-}
-.previews span{
-  width:64px;height:86px;border-radius:8px;overflow:hidden;background:#eee;display:block;
-}
-.previews img{
-  width:100%;height:100%;object-fit:cover;
-  filter:blur(8px) brightness(1.05);transform:scale(1.12);opacity:.65;
-}
+.previews{display:flex;gap:8px;margin-bottom:28px}
+.previews span{width:56px;height:76px;border-radius:8px;overflow:hidden;background:#eee;display:block}
+.previews img{width:100%;height:100%;object-fit:cover;filter:blur(8px) brightness(1.05);transform:scale(1.12);opacity:.65}
+
+/* filas de contexto de la intro */
+.facts{margin-bottom:32px;border-bottom:1px solid var(--border)}
+.fact{padding:16px 0;border-top:1px solid var(--border)}
+.fact dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.fact dd{font-size:15px;line-height:1.5;color:var(--text);letter-spacing:-.015em}
+.fact dd em{font-style:normal;color:var(--text-2)}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
-  padding:14px 30px;background:var(--text);color:#fff;border:none;border-radius:100px;
-  font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:-.02em;
+  padding:14px 30px;min-height:50px;background:var(--text);color:#fff;border:none;border-radius:100px;
+  font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:-.02em;text-decoration:none;
   cursor:pointer;transition:transform .3s var(--ease),opacity .3s;
 }
-.btn:hover{transform:translateY(-2px);opacity:.9}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);opacity:.9}}
 .btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.block{width:100%}
+#start-btn{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 10px 28px rgba(0,0,0,.14)}
 
 .hint{font-size:12px;font-weight:500;color:var(--text-3);margin-top:16px;letter-spacing:-.01em}
-.err{display:none;font-size:13px;font-weight:600;color:#b00020;margin-top:12px}
-.swipe-hint{
-  margin-top:28px;font-size:11px;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--text-3);opacity:.7;
-}
+.privacy{font-size:12px;line-height:1.5;color:var(--text-3);margin-top:16px;text-align:left}
+.privacy a{color:var(--text-2);text-decoration:underline;text-underline-offset:2px}
+.err{display:none;font-size:13px;font-weight:600;color:#b00020;margin-top:12px;text-align:left;line-height:1.4}
 
-#counter{
-  position:fixed;left:24px;bottom:max(28px,env(safe-area-inset-bottom));
-  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--text-3);z-index:9998;font-variant-numeric:tabular-nums;
+/* barra inferior: atrás / contador / siguiente */
+#navbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:9998;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(to top,#fff 72%,rgba(255,255,255,0));
+  pointer-events:none;
+}
+#navbar > *{pointer-events:auto}
+.nav-btn{
+  min-height:44px;min-width:44px;padding:0 6px;background:none;border:0;cursor:pointer;
+  font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);
+}
+.nav-btn[hidden]{visibility:hidden;display:inline-block}
+#prev-btn{justify-self:start}
+#next-btn{justify-self:end}
+#counter{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-variant-numeric:tabular-nums}
+body.on-intro #navbar,body.on-thanks #navbar{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .a-item{opacity:1;transform:none}
+  .screen.active .a-item{animation:none}
 }
 </style>
 </head>
-<body>
+<body class="on-intro">
 <div id="progress-track"><div id="progress-fill"></div></div>
 <a href="/" class="back-link" id="back-home">← Inicio</a>
 
 <div id="stage">
 
-  <!-- INTRO -->
-  <section class="screen active" data-screen="intro">
+  <!-- INTRO: contexto completo antes de preguntar nada -->
+  <section class="screen intro active" data-screen="intro">
     <div class="screen-inner">
       <div class="previews a-item a-1" aria-hidden="true">
         <span><img src="d1.jpg" alt=""></span>
         <span><img src="d2.jpg" alt=""></span>
         <span><img src="d3.jpg" alt=""></span>
       </div>
-      <h1 class="intro-title a-item a-2">Proyectos de portafolio</h1>
-      <p class="intro-sub a-item a-3">
-        Tres cupos para brazo o pierna completa. Diseños ya preparados, entre 3 y 5 sesiones. Si el perfil encaja, te escribo yo.
+      <p class="kicker a-item a-1">Proyectos de portafolio · Solo 3 cupos</p>
+      <h1 class="intro-title a-item a-2">Estoy actualizando mi portafolio.</h1>
+      <p class="intro-sub a-item a-2">
+        Voy a renovar mi trabajo y a dirigir mi <strong>nueva identidad visual</strong>. Para lograrlo abro <strong>3 cupos</strong> de tatuaje a un costo muy bajo, con personas que quieran ser parte del proyecto.
       </p>
-      <button type="button" class="btn a-item a-4" id="start-btn">Empezar</button>
-      <p class="hint a-item a-4">Menos de un minuto</p>
+
+      <dl class="facts a-item a-3">
+        <div class="fact">
+          <dt>Qué es</dt>
+          <dd>Un proyecto de <strong>brazo completo o pierna completa</strong>. Es el trabajo con el que voy a actualizar mi portafolio. <em>Los diseños aún no son públicos.</em></dd>
+        </div>
+        <div class="fact">
+          <dt>Qué necesito de ti</dt>
+          <dd>Tiempo libre para asistir a <strong>3 a 5 sesiones</strong>, y tu autorización para mostrar el proceso y grabar contenido.</dd>
+        </div>
+        <div class="fact">
+          <dt>Cuánto cuesta</dt>
+          <dd>Un precio <strong>simbólico</strong>: solo se cobran los materiales (<strong>$25.000 CLP por sesión</strong>). El diseño y el tatuaje no se cobran.</dd>
+        </div>
+        <div class="fact">
+          <dt>Cómo sigue</dt>
+          <dd>Respondes 5 preguntas, en menos de un minuto. Si el perfil encaja, te escribo yo.</dd>
+        </div>
+      </dl>
+
+      <button type="button" class="btn block a-item a-4" id="start-btn">Quiero postular</button>
+      <p class="hint a-item a-4">Menos de un minuto · Viña del Mar / Valparaíso</p>
     </div>
   </section>
 
-  <!-- 01 libertad -->
+  <!-- 01 participación en el diseño -->
   <section class="screen q" data-index="0">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">01 / 06</div>
-      <h2 class="q-title a-item a-2">¿Cuánta libertad creativa me das?</h2>
-      <p class="q-sub a-item a-2">Son diseños terminados. Esto define cuánto puedo adaptar escala, detalle y composición a tu cuerpo.</p>
+      <div class="step-num a-item a-1">01 / 05</div>
+      <h2 class="q-title a-item a-2">¿Cómo te gustaría participar en el diseño?</h2>
+      <p class="q-sub a-item a-2">Este proyecto define mi nueva identidad visual, así que la dirección creativa es mía. Esto me ayuda a saber cómo trabajar contigo.</p>
       <div class="meter a-item a-3" aria-hidden="true"><i id="meter-fill"></i></div>
-      <div class="options freedom-opts a-item a-3" data-q="libertad">
-        <button type="button" class="opt" data-value="1"><span class="letter">A</span> Muy poca — casi sin cambios</button>
-        <button type="button" class="opt" data-value="2"><span class="letter">B</span> Poca — ajustes menores</button>
-        <button type="button" class="opt" data-value="3"><span class="letter">C</span> Media — adaptación equilibrada</button>
-        <button type="button" class="opt" data-value="4"><span class="letter">D</span> Alta — bastante libertad</button>
-        <button type="button" class="opt" data-value="5"><span class="letter">E</span> Total — máxima adaptación</button>
+      <div class="options a-item a-3" data-q="direccion">
+        <button type="button" class="opt" data-value="1" aria-pressed="false"><span class="letter">A</span> Quiero decidir los detalles del diseño</button>
+        <button type="button" class="opt" data-value="2" aria-pressed="false"><span class="letter">B</span> Quiero opinar sobre una propuesta tuya</button>
+        <button type="button" class="opt" data-value="3" aria-pressed="false"><span class="letter">C</span> Doy una idea general y tú la diriges</button>
+        <button type="button" class="opt" data-value="4" aria-pressed="false"><span class="letter">D</span> Confío en tu dirección creativa</button>
       </div>
     </div>
   </section>
@@ -192,64 +265,56 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
   <!-- 02 zona -->
   <section class="screen q" data-index="1">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">02 / 06</div>
+      <div class="step-num a-item a-1">02 / 05</div>
       <h2 class="q-title a-item a-2">¿Qué zona te interesa?</h2>
       <p class="q-sub a-item a-2">Solo formato medio: brazo completo o pierna completa.</p>
       <div class="options a-item a-3" data-q="zona">
-        <button type="button" class="opt" data-value="brazo"><span class="letter">A</span> Brazo completo</button>
-        <button type="button" class="opt" data-value="pierna"><span class="letter">B</span> Pierna completa</button>
-        <button type="button" class="opt" data-value="ambos"><span class="letter">C</span> Cualquiera de los dos</button>
+        <button type="button" class="opt" data-value="brazo" aria-pressed="false"><span class="letter">A</span> Brazo completo</button>
+        <button type="button" class="opt" data-value="pierna" aria-pressed="false"><span class="letter">B</span> Pierna completa</button>
+        <button type="button" class="opt" data-value="ambos" aria-pressed="false"><span class="letter">C</span> Cualquiera de los dos</button>
       </div>
     </div>
   </section>
 
-  <!-- 03 sesiones -->
+  <!-- 03 tiempo libre -->
   <section class="screen q" data-index="2">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">03 / 06</div>
-      <h2 class="q-title a-item a-2">¿Puedes asistir entre 3 y 5 sesiones?</h2>
-      <p class="q-sub a-item a-2">Estos proyectos no se cierran en una sola visita.</p>
-      <div class="options a-item a-3" data-q="sesiones">
-        <button type="button" class="opt" data-value="si"><span class="letter">A</span> Sí, puedo comprometerme</button>
-        <button type="button" class="opt" data-value="tal_vez"><span class="letter">B</span> Depende de las fechas</button>
-        <button type="button" class="opt" data-value="no"><span class="letter">C</span> Solo busco una sesión</button>
+      <div class="step-num a-item a-1">03 / 05</div>
+      <h2 class="q-title a-item a-2">¿Cuánto tiempo libre tienes?</h2>
+      <p class="q-sub a-item a-2">El proyecto toma entre 3 y 5 sesiones. Necesito saber si tu agenda tiene espacio para asistir con calma.</p>
+      <div class="options a-item a-3" data-q="tiempo">
+        <button type="button" class="opt" data-value="mucha" aria-pressed="false"><span class="letter">A</span> Tengo bastante tiempo libre</button>
+        <button type="button" class="opt" data-value="algo" aria-pressed="false"><span class="letter">B</span> Tengo algo; depende de las fechas</button>
+        <button type="button" class="opt" data-value="poca" aria-pressed="false"><span class="letter">C</span> Tengo poco tiempo disponible</button>
+      </div>
+      <div class="gate" id="gate-tiempo" role="status">
+        Este proyecto necesita disponibilidad para varias sesiones. Si más adelante tienes más tiempo, puedes volver a postular. <a href="/">Volver al inicio</a>
       </div>
     </div>
   </section>
 
-  <!-- 04 contenido -->
+  <!-- 04 costo -->
   <section class="screen q" data-index="3">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">04 / 06</div>
-      <h2 class="q-title a-item a-2">¿Puedo documentar el proceso?</h2>
-      <p class="q-sub a-item a-2">Fotos y video para portafolio e Instagram. Si algo te incomoda, lo conversamos.</p>
-      <div class="options a-item a-3" data-q="contenido">
-        <button type="button" class="opt" data-value="si"><span class="letter">A</span> Sí, sin problema</button>
-        <button type="button" class="opt" data-value="parcial"><span class="letter">B</span> Solo fotos, sin rostro si es posible</button>
-        <button type="button" class="opt" data-value="no"><span class="letter">C</span> Prefiero no aparecer</button>
+      <div class="step-num a-item a-1">04 / 05</div>
+      <h2 class="q-title a-item a-2">Sobre el costo</h2>
+      <p class="q-sub a-item a-2">Es un precio <strong>simbólico</strong>: solo se cobran los materiales, <strong>$25.000 CLP por sesión</strong> (entre $75.000 y $125.000 en total). El diseño y el tatuaje no se cobran en estos cupos.</p>
+      <div class="options a-item a-3" data-q="precio">
+        <button type="button" class="opt" data-value="si" aria-pressed="false"><span class="letter">A</span> De acuerdo</button>
+        <button type="button" class="opt" data-value="no" aria-pressed="false"><span class="letter">B</span> Por ahora no</button>
+      </div>
+      <div class="gate" id="gate-precio" role="status">
+        Entendido. Este proyecto solo funciona con el aporte para materiales. Mientras tanto, puedes ver mi trabajo en <a href="/">xgeremy.work</a>.
       </div>
     </div>
   </section>
 
-  <!-- 05 precio -->
+  <!-- 05 datos -->
   <section class="screen q" data-index="4">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">05 / 06</div>
-      <h2 class="q-title a-item a-2">Sobre el valor</h2>
-      <p class="q-sub a-item a-2">Cada sesión tiene un aporte de <strong style="color:var(--text);font-weight:600">$25.000 CLP</strong> para materiales. El diseño y el tatuaje no se cobran en estos cupos.</p>
-      <div class="options a-item a-3" data-q="precio">
-        <button type="button" class="opt" data-value="si"><span class="letter">A</span> De acuerdo</button>
-        <button type="button" class="opt" data-value="no"><span class="letter">B</span> Por ahora no</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 datos -->
-  <section class="screen q" data-index="5">
-    <div class="screen-inner">
-      <div class="step-num a-item a-1">06 / 06</div>
+      <div class="step-num a-item a-1">05 / 05</div>
       <h2 class="q-title a-item a-2">Tus datos</h2>
-      <p class="q-sub a-item a-2">Si hay cupo, te contacto por WhatsApp o Instagram.</p>
+      <p class="q-sub a-item a-2">Si el perfil encaja, te contacto por WhatsApp o Instagram.</p>
       <div class="a-item a-3">
         <label class="field-label" for="nombre">Nombre</label>
         <input class="line" id="nombre" type="text" autocomplete="name" placeholder="Tu nombre">
@@ -258,19 +323,26 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
         <label class="field-label" for="ciudad">Ciudad</label>
         <input class="line" id="ciudad" type="text" autocomplete="address-level2" placeholder="Ej. Viña del Mar">
         <label class="field-label" for="nota">Comentario (opcional)</label>
-        <textarea class="line" id="nota" placeholder="Disponibilidad u otra información"></textarea>
-        <button type="button" class="btn" id="submit-btn" style="width:100%">Enviar</button>
-        <p class="err" id="error-msg"></p>
+        <textarea class="line" id="nota" placeholder="Disponibilidad, tatuajes previos en la zona u otra información"></textarea>
+
+        <input type="text" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <label class="check"><input type="checkbox" id="autoriza"><span><strong>Autorizo</strong> que se muestre el proceso y que se grabe contenido (fotos y video) para portafolio y redes.</span></label>
+        <label class="check"><input type="checkbox" id="mayor"><span>Soy <strong>mayor de 18 años</strong>.</span></label>
+
+        <button type="button" class="btn block" id="submit-btn" style="margin-top:10px">Enviar postulación</button>
+        <p class="err" id="error-msg" role="alert"></p>
+        <p class="privacy">Tus datos se usan solo para responder a esta postulación. El día de la sesión firmamos el <a href="/consentimiento.html" target="_blank" rel="noopener">consentimiento informado</a>.</p>
       </div>
     </div>
   </section>
 
-  <!-- THANKS -->
+  <!-- GRACIAS -->
   <section class="screen" data-screen="thanks">
     <div class="screen-inner">
       <h2 class="intro-title a-item a-1">Listo</h2>
       <p class="intro-sub a-item a-2">
-        Recibí tu postulación. La reviso y, si hay espacio, te escribo.
+        Recibí tu postulación. Son solo 3 cupos: reviso todas y, si el perfil encaja, te escribo.
       </p>
       <a class="btn a-item a-3" href="/">Volver al inicio</a>
     </div>
@@ -278,38 +350,55 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
 
 </div>
 
-<div id="counter"></div>
+<div id="navbar">
+  <button type="button" class="nav-btn" id="prev-btn">← Atrás</button>
+  <span id="counter"></span>
+  <button type="button" class="nav-btn" id="next-btn" hidden>Siguiente →</button>
+</div>
 
 <script>
 (function(){
+  // Para separar las postulaciones de las encuestas, crea un formulario nuevo en Formspree
+  // y reemplaza esta URL por la suya.
   const FORM_ENDPOINT = "https://formspree.io/f/xaeywrdg";
-  const TOTAL = 6;
+  const TOTAL = 5;
   const order = ['intro', ...Array.from({length:TOTAL}, (_,i)=>'q:'+i), 'thanks'];
-  let current = 0;
-  const answers = {};
-  const freedomCopy = {
-    1: 'Muy poca — casi sin cambios',
-    2: 'Poca — ajustes menores',
-    3: 'Media — adaptación equilibrada',
-    4: 'Alta — bastante libertad',
-    5: 'Total — máxima adaptación'
+  const gated = { tiempo:'poca', precio:'no' };
+  const direccionCopy = {
+    1:'Quiere decidir los detalles del diseño',
+    2:'Quiere opinar sobre una propuesta',
+    3:'Da una idea general y yo la dirijo',
+    4:'Confía en mi dirección creativa'
   };
+  let current = 0;
+  let timer = null;
+  const answers = {};
+
+  const body = document.body;
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
 
   function screenEl(key){
     if (key === 'intro' || key === 'thanks') return document.querySelector('.screen[data-screen="'+key+'"]');
     return document.querySelector('.screen[data-index="'+key.split(':')[1]+'"]');
   }
-  function questionKeyFor(idx){
+  function qKey(idx){
     const el = document.querySelector('.screen[data-index="'+idx+'"] .options');
     return el ? el.dataset.q : null;
   }
+  function isBlocked(q){ return gated[q] && answers[q] === gated[q]; }
 
   function goTo(n){
     if (n < 0 || n >= order.length) return;
+    clearTimeout(timer);
     screenEl(order[current]).classList.remove('active');
     current = n;
-    screenEl(order[current]).classList.add('active');
+    const el = screenEl(order[current]);
+    el.classList.add('active');
+    el.scrollTop = 0;
     render();
+    const h = el.querySelector('h1,h2');
+    if (h){ h.setAttribute('tabindex','-1'); try{ h.focus({preventScroll:true}); }catch(e){} }
   }
 
   function render(){
@@ -317,6 +406,8 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
     const fill = document.getElementById('progress-fill');
     const counter = document.getElementById('counter');
     const back = document.getElementById('back-home');
+    body.classList.toggle('on-intro', key === 'intro');
+    body.classList.toggle('on-thanks', key === 'thanks');
 
     if (key === 'intro' || key === 'thanks'){
       fill.style.width = key === 'thanks' ? '100%' : '0%';
@@ -328,45 +419,37 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
     fill.style.width = (((idx + 1) / TOTAL) * 100) + '%';
     counter.textContent = (idx + 1) + ' / ' + TOTAL;
     back.style.display = '';
+
+    const q = qKey(idx);
+    const last = idx >= TOTAL - 1;
+    prevBtn.hidden = false;
+    nextBtn.hidden = last || !q || !answers[q] || isBlocked(q);
   }
 
   document.getElementById('start-btn').addEventListener('click', () => goTo(1));
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
 
   document.querySelectorAll('.options').forEach(group => {
     group.addEventListener('click', e => {
       const btn = e.target.closest('.opt');
       if (!btn) return;
-      group.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+      const q = group.dataset.q;
+      group.querySelectorAll('.opt').forEach(o => { o.classList.remove('selected'); o.setAttribute('aria-pressed','false'); });
       btn.classList.add('selected');
-      answers[group.dataset.q] = btn.dataset.value;
+      btn.setAttribute('aria-pressed','true');
+      answers[q] = btn.dataset.value;
 
-      if (group.dataset.q === 'libertad'){
-        const v = +btn.dataset.value;
-        document.getElementById('meter-fill').style.width = (v * 20) + '%';
+      if (q === 'direccion'){
+        document.getElementById('meter-fill').style.width = (+btn.dataset.value * 25) + '%';
       }
 
-      if (group.dataset.q === 'sesiones' && btn.dataset.value === 'no'){
-        setTimeout(() => {
-          alert('Estos proyectos requieren varias sesiones. Cuando puedas comprometerte, vuelve a postular.');
-          goTo(0);
-        }, 250);
-        return;
-      }
-      if (group.dataset.q === 'contenido' && btn.dataset.value === 'no'){
-        setTimeout(() => {
-          alert('El registro en foto o video forma parte de estos cupos. Gracias por tu sinceridad.');
-          goTo(0);
-        }, 250);
-        return;
-      }
-      if (group.dataset.q === 'precio' && btn.dataset.value === 'no'){
-        setTimeout(() => {
-          alert('Entendido. Puedes ver más del trabajo en xgeremy.work');
-          goTo(0);
-        }, 250);
-        return;
-      }
-      setTimeout(() => goTo(current + 1), 280);
+      const gate = document.getElementById('gate-' + q);
+      if (gate) gate.classList.toggle('show', isBlocked(q));
+      clearTimeout(timer);
+      render();
+      if (isBlocked(q)) return;
+      timer = setTimeout(() => goTo(current + 1), 280);
     });
   });
 
@@ -375,16 +458,21 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
     const err = document.getElementById('error-msg');
     const nombre = (document.getElementById('nombre').value || '').trim();
     const contacto = (document.getElementById('contacto').value || '').trim();
-    if (!nombre || !contacto){
-      err.textContent = 'Nombre y WhatsApp o Instagram son necesarios.';
-      err.style.display = 'block';
-      return;
-    }
+    function fail(msg){ err.textContent = msg; err.style.display = 'block'; }
+
+    if (!nombre || !contacto) return fail('Nombre y WhatsApp o Instagram son necesarios.');
+    if (!document.getElementById('autoriza').checked) return fail('Necesito tu autorización para mostrar el proceso y grabar contenido.');
+    if (!document.getElementById('mayor').checked) return fail('Debes ser mayor de 18 años para postular.');
+    if (answers.precio !== 'si' || answers.tiempo === 'poca') return fail('Revisa tus respuestas anteriores: este proyecto requiere disponibilidad y el aporte para materiales.');
+
+    // Campo trampa para bots: si está lleno, se simula el envío sin enviar nada.
+    if (document.getElementById('gotcha').value){ goTo(order.length - 1); return; }
+
     btn.disabled = true;
     btn.textContent = 'Enviando…';
     err.style.display = 'none';
 
-    const lib = answers.libertad || '';
+    const dir = answers.direccion || '';
     const payload = {
       tipo: 'postular',
       _subject: 'Postulación portafolio — XGEREMY',
@@ -392,12 +480,13 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
       contacto,
       ciudad: (document.getElementById('ciudad').value || '').trim(),
       nota: (document.getElementById('nota').value || '').trim(),
-      libertad_creativa: lib,
-      libertad_label: freedomCopy[lib] || '',
+      participacion_diseno: dir,
+      participacion_label: direccionCopy[dir] || '',
       zona: answers.zona || '',
-      sesiones: answers.sesiones || '',
-      contenido: answers.contenido || '',
-      acepta_25000: answers.precio || '',
+      tiempo_libre: answers.tiempo || '',
+      acepta_precio_simbolico: answers.precio || '',
+      autoriza_registro: 'si',
+      mayor_18: 'si',
       fecha: new Date().toISOString()
     };
 
@@ -410,37 +499,11 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
       if (!res.ok) throw new Error('fail');
       goTo(order.length - 1);
     } catch (e) {
-      err.textContent = 'No se pudo enviar. Intenta de nuevo.';
-      err.style.display = 'block';
+      fail('No se pudo enviar. Revisa tu conexión e intenta de nuevo.');
       btn.disabled = false;
-      btn.textContent = 'Enviar';
+      btn.textContent = 'Enviar postulación';
     }
   });
-
-  // swipe (como surveys)
-  let y0 = null, x0 = null;
-  document.addEventListener('touchstart', e => {
-    if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-    y0 = e.touches[0].clientY;
-    x0 = e.touches[0].clientX;
-  }, { passive: true });
-  document.addEventListener('touchend', e => {
-    if (y0 == null) return;
-    const dy = e.changedTouches[0].clientY - y0;
-    const dx = e.changedTouches[0].clientX - x0;
-    y0 = null;
-    if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx)) return;
-    const key = order[current];
-    if (!key.startsWith('q:')) return;
-    const idx = +key.split(':')[1];
-    if (dy < 0) {
-      if (idx >= TOTAL - 1) return;
-      const qk = questionKeyFor(idx);
-      if (!qk || answers[qk]) goTo(current + 1);
-    } else if (current > 1) {
-      goTo(current - 1);
-    }
-  }, { passive: true });
 
   render();
 })();
