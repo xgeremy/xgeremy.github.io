@@ -36,6 +36,8 @@ body{
 a{color:inherit}
 h1,h2{outline:none}
 
+/* franja blanca arriba para que el contenido al hacer scroll no se mezcle con "Inicio" */
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:calc(60px + env(safe-area-inset-top,0px));z-index:9990;pointer-events:none;background:linear-gradient(to bottom,#fff 72%,rgba(255,255,255,0))}
 #progress-track{position:fixed;top:0;left:0;width:100%;height:2px;background:rgba(0,0,0,.06);z-index:9999}
 #progress-fill{height:100%;width:0%;background:var(--text);transition:width .5s cubic-bezier(.4,0,.2,1)}
 
@@ -58,7 +60,7 @@ a.back-link:hover{opacity:1}
 .screen.active{opacity:1;pointer-events:all;visibility:visible}
 /* margin:auto centra cuando cabe y permite scroll cuando es más alto que la pantalla */
 .screen-inner{max-width:440px;width:100%;margin:auto}
-.screen.q .screen-inner,.screen.intro .screen-inner{text-align:left}
+.screen.q .screen-inner,.screen.intro .screen-inner,.screen.info .screen-inner{text-align:left}
 .screen.intro{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
 
 .a-item{opacity:0;transform:translateY(16px)}
@@ -150,12 +152,17 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
 }
 .intro-sub strong{color:var(--text);font-weight:600}
 
-/* datos clave de la intro: líneas finas, mucho aire */
-.spec{margin-bottom:56px}
-.spec div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-top:1px solid var(--border)}
-.spec div:last-child{border-bottom:1px solid var(--border)}
-.spec dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-.spec dd{font-size:15px;color:var(--text);text-align:right;letter-spacing:-.015em}
+/* slides informativos */
+.slide-title{
+  font-size:clamp(34px,9vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1.04;margin-bottom:22px;
+}
+.slide-sub{font-size:17px;font-weight:400;color:var(--text-2);line-height:1.5;letter-spacing:-.015em;margin-bottom:48px}
+
+/* bloque de costo (al final, junto a los datos) */
+.cost{margin:0 0 26px;padding:4px 0 20px;border-bottom:1px solid var(--border);text-align:left}
+.cost-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px}
+.cost-text{font-size:15px;line-height:1.5;color:var(--text-2);letter-spacing:-.015em}
+.cost-text strong{color:var(--text);font-weight:600}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
@@ -203,27 +210,39 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
 
 <div id="stage">
 
-  <!-- INTRO -->
+  <!-- INTRO: lo mínimo -->
   <section class="screen intro active" data-screen="intro">
     <div class="screen-inner">
-      <p class="kicker a-item a-1">Solo 3 cupos</p>
+      <p class="kicker a-item a-1">Proyectos de portafolio</p>
       <h1 class="intro-title a-item a-2">Estoy actualizando mi portafolio.</h1>
-      <p class="intro-sub a-item a-3">Voy a renovar mi trabajo y a dirigir mi nueva identidad visual, junto a personas que quieran ser parte del proyecto.</p>
-
-      <dl class="spec a-item a-3">
-        <div><dt>Formato</dt><dd>Brazo o pierna completa</dd></div>
-        <div><dt>Sesiones</dt><dd>3 a 5</dd></div>
-        <div><dt>Costo</dt><dd>Simbólico, solo materiales</dd></div>
-      </dl>
-
-      <button type="button" class="btn block a-item a-4" id="start-btn">Quiero postular</button>
+      <button type="button" class="btn block a-item a-3" id="start-btn" style="margin-top:34px">Empezar</button>
     </div>
   </section>
 
-  <!-- 01 participación en el diseño -->
-  <section class="screen q" data-index="0">
+  <!-- 1 · slide informativo -->
+  <section class="screen info" data-slide="1">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">01 / 05</div>
+      <div class="step-num a-item a-1">01 / 06</div>
+      <h2 class="slide-title a-item a-2">Solo 3 cupos.</h2>
+      <p class="slide-sub a-item a-3">Voy a renovar mi trabajo y a dirigir mi nueva identidad visual. Los cupos tienen un costo simbólico.</p>
+      <button type="button" class="btn block a-item a-4" data-next>Continuar</button>
+    </div>
+  </section>
+
+  <!-- 2 · slide informativo -->
+  <section class="screen info" data-slide="2">
+    <div class="screen-inner">
+      <div class="step-num a-item a-1">02 / 06</div>
+      <h2 class="slide-title a-item a-2">Brazo o pierna completa.</h2>
+      <p class="slide-sub a-item a-3">Un proyecto de entre 3 y 5 sesiones.</p>
+      <button type="button" class="btn block a-item a-4" data-next>Continuar</button>
+    </div>
+  </section>
+
+  <!-- 3 · participación en el diseño -->
+  <section class="screen q" data-slide="3">
+    <div class="screen-inner">
+      <div class="step-num a-item a-1">03 / 06</div>
       <h2 class="q-title a-item a-2">¿Cómo te gustaría participar en el diseño?</h2>
       <p class="q-sub a-item a-2">La dirección creativa del proyecto es mía. Esto me ayuda a saber cómo trabajar contigo.</p>
       <div class="meter a-item a-3" aria-hidden="true"><i id="meter-fill"></i></div>
@@ -236,13 +255,12 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     </div>
   </section>
 
-  <!-- 02 zona -->
-  <section class="screen q" data-index="1">
+  <!-- 4 · zona -->
+  <section class="screen q" data-slide="4">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">02 / 05</div>
+      <div class="step-num a-item a-1">04 / 06</div>
       <h2 class="q-title a-item a-2">¿Qué zona te interesa?</h2>
-      <p class="q-sub a-item a-2">Solo formato medio: brazo completo o pierna completa.</p>
-      <div class="options a-item a-3" data-q="zona">
+      <div class="options a-item a-3" data-q="zona" style="margin-top:26px">
         <button type="button" class="opt" data-value="brazo" aria-pressed="false"><span class="letter">A</span> Brazo completo</button>
         <button type="button" class="opt" data-value="pierna" aria-pressed="false"><span class="letter">B</span> Pierna completa</button>
         <button type="button" class="opt" data-value="ambos" aria-pressed="false"><span class="letter">C</span> Cualquiera de los dos</button>
@@ -250,10 +268,10 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     </div>
   </section>
 
-  <!-- 03 tiempo libre -->
-  <section class="screen q" data-index="2">
+  <!-- 5 · tiempo libre -->
+  <section class="screen q" data-slide="5">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">03 / 05</div>
+      <div class="step-num a-item a-1">05 / 06</div>
       <h2 class="q-title a-item a-2">¿Cuánto tiempo libre tienes?</h2>
       <p class="q-sub a-item a-2">El proyecto toma entre 3 y 5 sesiones.</p>
       <div class="options a-item a-3" data-q="tiempo">
@@ -267,40 +285,32 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     </div>
   </section>
 
-  <!-- 04 costo -->
-  <section class="screen q" data-index="3">
+  <!-- 6 · datos + costo -->
+  <section class="screen q" data-slide="6">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">04 / 05</div>
-      <h2 class="q-title a-item a-2">Sobre el costo</h2>
-      <p class="q-sub a-item a-2">Es un precio <strong>simbólico</strong>: solo se cobran los materiales, <strong>$25.000 CLP por sesión</strong>. El diseño y el tatuaje no se cobran.</p>
-      <div class="options a-item a-3" data-q="precio">
-        <button type="button" class="opt" data-value="si" aria-pressed="false"><span class="letter">A</span> De acuerdo</button>
-        <button type="button" class="opt" data-value="no" aria-pressed="false"><span class="letter">B</span> Por ahora no</button>
-      </div>
-      <div class="gate" id="gate-precio" role="status">
-        Entendido. Este proyecto solo funciona con el aporte para materiales. Mientras tanto, puedes ver mi trabajo en <a href="/">xgeremy.work</a>.
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 datos -->
-  <section class="screen q" data-index="4">
-    <div class="screen-inner">
-      <div class="step-num a-item a-1">05 / 05</div>
+      <div class="step-num a-item a-1">06 / 06</div>
       <h2 class="q-title a-item a-2">Tus datos</h2>
       <p class="q-sub a-item a-2">Si el perfil encaja, te escribo.</p>
       <div class="a-item a-3">
         <label class="field-label" for="nombre">Nombre</label>
         <input class="line" id="nombre" type="text" autocomplete="name" placeholder="Tu nombre">
-        <label class="field-label" for="contacto">WhatsApp o Instagram</label>
-        <input class="line" id="contacto" type="text" autocomplete="username" placeholder="+56 9… o @usuario">
+        <label class="field-label" for="whatsapp">WhatsApp</label>
+        <input class="line" id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678">
+        <label class="field-label" for="instagram">Instagram</label>
+        <input class="line" id="instagram" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@usuario">
         <label class="field-label" for="ciudad">Ciudad</label>
         <input class="line" id="ciudad" type="text" autocomplete="address-level2" placeholder="Ej. Viña del Mar">
         <label class="field-label" for="nota">Comentario (opcional)</label>
         <textarea class="line" id="nota" placeholder="Disponibilidad, tatuajes previos en la zona u otra información"></textarea>
 
+        <div class="cost">
+          <p class="cost-label">Costo simbólico</p>
+          <p class="cost-text"><strong>$25.000 CLP por sesión</strong>, solo para materiales. El diseño y el tatuaje no se cobran.</p>
+        </div>
+
         <input type="text" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
+        <label class="check"><input type="checkbox" id="precio"><span>Estoy <strong>de acuerdo</strong> con el aporte para materiales.</span></label>
         <label class="check"><input type="checkbox" id="autoriza"><span><strong>Autorizo</strong> que se muestre el proceso y que se grabe contenido (fotos y video) para portafolio y redes.</span></label>
         <label class="check"><input type="checkbox" id="mayor"><span>Soy <strong>mayor de 18 años</strong>.</span></label>
 
@@ -315,9 +325,7 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
   <section class="screen" data-screen="thanks">
     <div class="screen-inner">
       <h2 class="intro-title a-item a-1">Listo</h2>
-      <p class="intro-sub a-item a-2">
-        Recibí tu postulación. Si el perfil encaja, te escribo.
-      </p>
+      <p class="intro-sub a-item a-2">Recibí tu postulación. Si el perfil encaja, te escribo.</p>
       <a class="btn a-item a-3" href="/">Volver al inicio</a>
     </div>
   </section>
@@ -335,9 +343,9 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
   // Para separar las postulaciones de las encuestas, crea un formulario nuevo en Formspree
   // y reemplaza esta URL por la suya.
   const FORM_ENDPOINT = "https://formspree.io/f/xaeywrdg";
-  const TOTAL = 5;
-  const order = ['intro', ...Array.from({length:TOTAL}, (_,i)=>'q:'+i), 'thanks'];
-  const gated = { tiempo:'poca', precio:'no' };
+  const SLIDES = 6;
+  const order = ['intro', 1, 2, 3, 4, 5, 6, 'thanks'];
+  const gated = { tiempo:'poca' };
   const direccionCopy = {
     1:'Quiere decidir los detalles del diseño',
     2:'Quiere opinar sobre una propuesta',
@@ -354,12 +362,9 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
 
   function screenEl(key){
     if (key === 'intro' || key === 'thanks') return document.querySelector('.screen[data-screen="'+key+'"]');
-    return document.querySelector('.screen[data-index="'+key.split(':')[1]+'"]');
+    return document.querySelector('.screen[data-slide="'+key+'"]');
   }
-  function qKey(idx){
-    const el = document.querySelector('.screen[data-index="'+idx+'"] .options');
-    return el ? el.dataset.q : null;
-  }
+  function groupOf(key){ return typeof key === 'number' ? screenEl(key).querySelector('.options') : null; }
   function isBlocked(q){ return gated[q] && answers[q] === gated[q]; }
 
   function goTo(n){
@@ -383,24 +388,23 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     body.classList.toggle('on-intro', key === 'intro');
     body.classList.toggle('on-thanks', key === 'thanks');
 
-    if (key === 'intro' || key === 'thanks'){
+    if (typeof key !== 'number'){
       fill.style.width = key === 'thanks' ? '100%' : '0%';
       counter.textContent = '';
       back.style.display = key === 'thanks' ? 'none' : '';
       return;
     }
-    const idx = parseInt(key.split(':')[1], 10);
-    fill.style.width = (((idx + 1) / TOTAL) * 100) + '%';
-    counter.textContent = (idx + 1) + ' / ' + TOTAL;
+    fill.style.width = ((key / SLIDES) * 100) + '%';
+    counter.textContent = key + ' / ' + SLIDES;
     back.style.display = '';
-
-    const q = qKey(idx);
-    const last = idx >= TOTAL - 1;
     prevBtn.hidden = false;
-    nextBtn.hidden = last || !q || !answers[q] || isBlocked(q);
+    // "Siguiente" solo en preguntas ya respondidas (los slides informativos y el último tienen su propio botón)
+    const g = groupOf(key);
+    nextBtn.hidden = !g || !answers[g.dataset.q] || isBlocked(g.dataset.q);
   }
 
   document.getElementById('start-btn').addEventListener('click', () => goTo(1));
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => goTo(current + 1)));
   prevBtn.addEventListener('click', () => goTo(current - 1));
   nextBtn.addEventListener('click', () => goTo(current + 1));
 
@@ -427,17 +431,26 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     });
   });
 
+  const val = id => (document.getElementById(id).value || '').trim();
+
   document.getElementById('submit-btn').addEventListener('click', async () => {
     const btn = document.getElementById('submit-btn');
     const err = document.getElementById('error-msg');
-    const nombre = (document.getElementById('nombre').value || '').trim();
-    const contacto = (document.getElementById('contacto').value || '').trim();
     function fail(msg){ err.textContent = msg; err.style.display = 'block'; }
 
-    if (!nombre || !contacto) return fail('Nombre y WhatsApp o Instagram son necesarios.');
+    const nombre = val('nombre');
+    const waRaw = val('whatsapp');
+    const waDigits = waRaw.replace(/\D/g,'');
+    // Instagram: acepta @usuario, usuario o la URL del perfil
+    const igHandle = val('instagram').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'');
+
+    if (!nombre) return fail('Escribe tu nombre.');
+    if (waDigits.length < 8) return fail('Escribe tu número de WhatsApp.');
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(igHandle)) return fail('Escribe tu usuario de Instagram, por ejemplo @usuario.');
+    if (!document.getElementById('precio').checked) return fail('Necesito que estés de acuerdo con el aporte para materiales.');
     if (!document.getElementById('autoriza').checked) return fail('Necesito tu autorización para mostrar el proceso y grabar contenido.');
     if (!document.getElementById('mayor').checked) return fail('Debes ser mayor de 18 años para postular.');
-    if (answers.precio !== 'si' || answers.tiempo === 'poca') return fail('Revisa tus respuestas anteriores: este proyecto requiere disponibilidad y el aporte para materiales.');
+    if (!answers.direccion || !answers.zona || !answers.tiempo || answers.tiempo === 'poca') return fail('Revisa tus respuestas anteriores: este proyecto requiere disponibilidad para varias sesiones.');
 
     // Campo trampa para bots: si está lleno, se simula el envío sin enviar nada.
     if (document.getElementById('gotcha').value){ goTo(order.length - 1); return; }
@@ -446,19 +459,20 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     btn.textContent = 'Enviando…';
     err.style.display = 'none';
 
-    const dir = answers.direccion || '';
+    const dir = answers.direccion;
     const payload = {
       tipo: 'postular',
       _subject: 'Postulación portafolio — XGEREMY',
       nombre,
-      contacto,
-      ciudad: (document.getElementById('ciudad').value || '').trim(),
-      nota: (document.getElementById('nota').value || '').trim(),
+      whatsapp: waRaw,
+      instagram: '@' + igHandle,
+      ciudad: val('ciudad'),
+      nota: val('nota'),
       participacion_diseno: dir,
       participacion_label: direccionCopy[dir] || '',
-      zona: answers.zona || '',
-      tiempo_libre: answers.tiempo || '',
-      acepta_precio_simbolico: answers.precio || '',
+      zona: answers.zona,
+      tiempo_libre: answers.tiempo,
+      acepta_precio_simbolico: 'si',
       autoriza_registro: 'si',
       mayor_18: 'si',
       fecha: new Date().toISOString()
