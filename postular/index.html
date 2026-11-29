@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Postular — Proyectos de portafolio | XGEREMY™</title>
-<meta name="description" content="Cupos limitados para brazo o pierna completa. Proyectos de 3 a 5 sesiones. Postula y conversamos.">
+<meta name="description" content="3 cupos para brazo o pierna completa. Diseños de portafolio, 3 a 5 sesiones. Postula y conversamos.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://xgeremy.work/postular">
 <link rel="icon" type="image/png" href="https://i.imgur.com/cFOFY4I.png">
@@ -13,18 +13,19 @@
   --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --bg:#ffffff;
   --text:#050505;
-  --text-2:#6e6e73;
+  --text-2:#86868b;
   --text-3:#a1a1a6;
-  --border:rgba(0,0,0,.08);
+  --line:rgba(0,0,0,.08);
   --accent:#8a7a5c;
   --soft:#f5f5f7;
+  --pad:clamp(24px,5vw,40px);
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{
   font-family:var(--font);background:var(--bg);color:var(--text);
-  overflow:hidden;height:100dvh;letter-spacing:-.01em;
+  overflow:hidden;height:100dvh;letter-spacing:-.015em;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   -webkit-tap-highlight-color:transparent;
 }
@@ -33,9 +34,10 @@ body{
 #progress-fill{height:100%;width:0%;background:var(--text);transition:width .5s cubic-bezier(.4,0,.2,1)}
 
 a.back-link{
-  position:fixed;top:max(16px,env(safe-area-inset-top));left:20px;z-index:9999;
-  color:var(--text-2);text-decoration:none;font-size:13px;font-weight:600;
-  letter-spacing:-.01em;opacity:.6;transition:opacity .25s;
+  position:fixed;top:max(18px,env(safe-area-inset-top));left:var(--pad);z-index:9999;
+  color:var(--text-2);text-decoration:none;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  opacity:.55;transition:opacity .25s;
 }
 a.back-link:hover{opacity:1}
 
@@ -43,88 +45,165 @@ a.back-link:hover{opacity:1}
 .screen{
   position:absolute;inset:0;display:flex;flex-direction:column;
   justify-content:center;align-items:center;text-align:center;
-  padding:0 28px;opacity:0;pointer-events:none;
+  padding:0 var(--pad);opacity:0;pointer-events:none;
 }
 .screen.active{opacity:1;pointer-events:all}
-.screen-inner{max-width:440px;width:100%}
+.screen-inner{max-width:420px;width:100%}
 .screen.q .screen-inner{text-align:left}
 
-.a-item{opacity:0;transform:translateY(14px)}
-.screen.active .a-item{animation:fadeInUp .65s var(--ease) forwards}
+.a-item{opacity:0;transform:translateY(16px)}
+.screen.active .a-item{animation:fadeInUp .7s var(--ease) forwards}
 .screen.active .a-1{animation-delay:.05s}
-.screen.active .a-2{animation-delay:.12s}
-.screen.active .a-3{animation-delay:.2s}
-.screen.active .a-4{animation-delay:.28s}
+.screen.active .a-2{animation-delay:.14s}
+.screen.active .a-3{animation-delay:.22s}
+.screen.active .a-4{animation-delay:.3s}
 @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
 
-.step-num{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px}
-.q-title{font-size:clamp(22px,5.5vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.22;margin-bottom:10px}
-.q-sub{font-size:15px;font-weight:400;letter-spacing:-.01em;color:var(--text-2);margin-bottom:28px;line-height:1.5}
+.step-num{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-3);margin-bottom:18px;
+}
+.q-title{
+  font-size:clamp(24px,6vw,32px);font-weight:700;letter-spacing:-.035em;
+  line-height:1.15;margin-bottom:12px;
+}
+.q-sub{
+  font-size:15px;font-weight:400;letter-spacing:-.015em;color:var(--text-2);
+  margin-bottom:32px;line-height:1.55;
+}
 
 .options{display:flex;flex-direction:column;width:100%}
 .opt{
-  display:flex;align-items:center;gap:14px;padding:15px 2px;
-  background:none;border:none;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;padding:16px 2px;
+  background:none;border:none;border-bottom:1px solid var(--line);
   cursor:pointer;font-family:var(--font);font-size:16px;font-weight:400;
-  letter-spacing:-.01em;color:var(--text-2);text-align:left;width:100%;
+  letter-spacing:-.02em;color:var(--text-2);text-align:left;width:100%;
   transition:color .25s,padding-left .25s;
 }
 .opt:hover{color:var(--text);padding-left:6px}
 .opt.selected{color:var(--text);font-weight:700}
-.opt .letter{font-size:12px;font-weight:700;color:var(--text-3);min-width:16px;transition:color .25s}
+.opt .letter{
+  font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--text-3);
+  min-width:18px;transition:color .25s;
+}
 .opt.selected .letter{color:var(--accent)}
 
-input.line,textarea.line{
-  width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);
-  color:var(--text);font-family:var(--font);font-size:17px;font-weight:400;
-  letter-spacing:-.01em;padding:12px 2px;outline:none;transition:border-color .3s;
-  margin-bottom:20px;
+/* SLIDER libertad creativa */
+.slider-wrap{width:100%;padding:8px 0 4px}
+.slider-value{
+  font-size:clamp(40px,10vw,56px);font-weight:700;letter-spacing:-.04em;
+  line-height:1;margin-bottom:6px;tabular-nums;
+  transition:transform .25s var(--ease);
 }
-textarea.line{min-height:88px;resize:none;line-height:1.4;font-size:16px}
+.slider-value.pulse{animation:valPulse .35s var(--ease)}
+@keyframes valPulse{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+.slider-label{
+  font-size:14px;font-weight:500;letter-spacing:-.02em;color:var(--text-2);
+  min-height:2.6em;margin-bottom:28px;line-height:1.4;
+  transition:opacity .2s;
+}
+.slider-track-wrap{position:relative;padding:12px 0 8px}
+input[type=range].freedom{
+  -webkit-appearance:none;appearance:none;width:100%;height:4px;
+  border-radius:4px;background:var(--line);outline:none;cursor:pointer;
+}
+input[type=range].freedom::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--text);border:3px solid #fff;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+  cursor:grab;transition:transform .2s var(--ease),box-shadow .2s;
+}
+input[type=range].freedom::-webkit-slider-thumb:active{
+  cursor:grabbing;transform:scale(1.12);
+  box-shadow:0 4px 18px rgba(0,0,0,.22);
+}
+input[type=range].freedom::-moz-range-thumb{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--text);border:3px solid #fff;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);cursor:grab;
+}
+.slider-ends{
+  display:flex;justify-content:space-between;margin-top:14px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);
+}
+.slider-fill{
+  position:absolute;left:0;top:12px;height:4px;border-radius:4px;
+  background:var(--text);pointer-events:none;
+  transition:width .05s linear;
+}
+.btn-next-slider{
+  margin-top:28px;width:100%;
+}
+
+input.line,textarea.line{
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+  color:var(--text);font-family:var(--font);font-size:17px;font-weight:400;
+  letter-spacing:-.02em;padding:14px 2px;outline:none;transition:border-color .3s;
+  margin-bottom:22px;
+}
+textarea.line{min-height:88px;resize:none;line-height:1.45;font-size:16px}
 input.line:focus,textarea.line:focus{border-color:var(--text)}
 input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
-.field-label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px;text-align:left}
-
-.intro-title{font-size:clamp(28px,7vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1.12;margin-bottom:14px}
-.intro-sub{font-size:16px;font-weight:400;color:var(--text-2);line-height:1.55;letter-spacing:-.01em;margin-bottom:28px}
-
-.previews{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
-.previews img{
-  width:72px;height:96px;object-fit:cover;border-radius:8px;
-  filter:blur(6px) saturate(.9);opacity:.55;transform:scale(1.04);
+.field-label{
+  display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-3);margin-bottom:6px;text-align:left;
 }
-@media(min-width:480px){.previews img{width:88px;height:112px}}
 
-.bullets{text-align:left;margin:0 auto 28px;max-width:360px;font-size:15px;line-height:1.55;color:var(--text-2)}
-.bullets li{margin-bottom:8px;list-style:none;padding-left:0}
-.bullets li::before{content:"· ";color:var(--text-3);font-weight:700}
+.intro-title{
+  font-size:clamp(30px,8vw,46px);font-weight:700;letter-spacing:-.04em;
+  line-height:1.08;margin-bottom:16px;
+}
+.intro-sub{
+  font-size:16px;font-weight:400;color:var(--text-2);line-height:1.55;
+  letter-spacing:-.015em;margin-bottom:28px;
+}
+
+.previews{display:flex;justify-content:center;gap:10px;margin-bottom:32px}
+.previews img{
+  width:76px;height:102px;object-fit:cover;border-radius:10px;
+  filter:blur(7px) saturate(.85);opacity:.5;transform:scale(1.05);
+}
+@media(min-width:480px){.previews img{width:92px;height:120px}}
+
+.bullets{
+  text-align:left;margin:0 auto 32px;max-width:340px;
+  font-size:15px;line-height:1.55;color:var(--text-2);letter-spacing:-.015em;
+}
+.bullets li{margin-bottom:10px;list-style:none}
+.bullets li::before{content:"— ";color:var(--text-3);font-weight:500}
 
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:14px 30px;background:var(--text);color:#fff;border:none;border-radius:100px;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:15px 32px;background:var(--text);color:#fff;border:none;border-radius:100px;
   font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:-.02em;
   cursor:pointer;transition:transform .3s var(--ease),opacity .3s;
 }
-.btn:hover{transform:translateY(-2px);opacity:.9}
+.btn:hover{transform:translateY(-2px);opacity:.92}
 .btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
 
-.hint{font-size:12px;font-weight:500;color:var(--text-3);margin-top:14px}
+.hint{font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--text-3);margin-top:16px}
 .err{display:none;font-size:13px;font-weight:600;color:#b00020;margin-top:12px}
 
 #nav{
-  position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:20px;z-index:9998;
+  position:fixed;bottom:max(20px,env(safe-area-inset-bottom));right:var(--pad);z-index:9998;
   display:flex;flex-direction:column;gap:8px;
 }
 .nav-btn{
-  width:44px;height:44px;border-radius:50%;border:1px solid var(--border);
-  background:var(--bg);color:var(--text-2);font-size:16px;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg);color:var(--text-2);font-size:15px;
   display:grid;place-items:center;cursor:pointer;transition:border-color .2s,color .2s;
 }
-.nav-btn:hover{border-color:rgba(0,0,0,.25);color:var(--text)}
+.nav-btn:hover{border-color:rgba(0,0,0,.22);color:var(--text)}
 .nav-btn:disabled{opacity:.2;cursor:not-allowed}
 #counter{
-  position:fixed;bottom:max(28px,calc(env(safe-area-inset-bottom) + 8px));left:20px;z-index:9998;
-  font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--text-3);font-variant-numeric:tabular-nums;
+  position:fixed;bottom:max(30px,calc(env(safe-area-inset-bottom) + 10px));left:var(--pad);z-index:9998;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-3);font-variant-numeric:tabular-nums;
 }
 </style>
 </head>
@@ -143,28 +222,33 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
       </div>
       <h1 class="intro-title a-item a-2">Proyectos de portafolio</h1>
       <p class="intro-sub a-item a-3">
-        Estoy abriendo <strong style="color:var(--text);font-weight:600">3 cupos</strong> para proyectos de brazo o pierna completa.
-        Piezas pensadas para el portafolio, hechas con calma.
+        Abro <strong style="color:var(--text);font-weight:600">3 cupos</strong> para piezas de brazo o pierna completa, con diseños que ya tengo preparados.
       </p>
       <ul class="bullets a-item a-3">
         <li>Entre 3 y 5 sesiones por proyecto</li>
-        <li>Libertad creativa del diseño (hablamos todo antes)</li>
-        <li>Foto y video del proceso, si te parece bien</li>
+        <li>Diseños de portafolio (no custom desde cero)</li>
+        <li>Registro en foto y video, con tu acuerdo</li>
       </ul>
-      <button type="button" class="btn a-item a-4" id="start-btn">Quiero postular</button>
-      <p class="hint a-item a-4">Toma menos de un minuto. Yo te escribo si hay cupo.</p>
+      <button type="button" class="btn a-item a-4" id="start-btn">Postular</button>
+      <p class="hint a-item a-4">Menos de un minuto. Te contacto solo si hay cupo.</p>
     </div>
   </section>
 
+  <!-- Q0: slider libertad -->
   <section class="screen q" data-index="0">
     <div class="screen-inner">
       <p class="step-num a-item a-1">01</p>
-      <h2 class="q-title a-item a-2">¿Estás abierto a que proponga el diseño?</h2>
-      <p class="q-sub a-item a-3">La idea de estos cupos es que yo dibuje algo que quiera para el portafolio. Conversamos, ves el boceto y ajustamos hasta que te sientas cómodo.</p>
-      <div class="options a-item a-4" data-q="libertad">
-        <button type="button" class="opt" data-value="si"><span class="letter">A</span> Sí, estoy de acuerdo</button>
-        <button type="button" class="opt" data-value="parcial"><span class="letter">B</span> Quiero aportar ideas, pero confío en tu criterio</button>
-        <button type="button" class="opt" data-value="no"><span class="letter">C</span> Prefiero traer el diseño listo</button>
+      <h2 class="q-title a-item a-2">¿Cuánta libertad creativa me das?</h2>
+      <p class="q-sub a-item a-3">Son diseños ya hechos. El deslizador indica cuánto puedo adaptar composición, escala y detalle a tu cuerpo.</p>
+      <div class="slider-wrap a-item a-4">
+        <div class="slider-value" id="freedom-val">3</div>
+        <div class="slider-label" id="freedom-label">Adaptación equilibrada</div>
+        <div class="slider-track-wrap">
+          <div class="slider-fill" id="freedom-fill"></div>
+          <input class="freedom" id="freedom" type="range" min="1" max="5" step="1" value="3" aria-label="Nivel de libertad creativa">
+        </div>
+        <div class="slider-ends"><span>Fiel al diseño</span><span>Máxima adaptación</span></div>
+        <button type="button" class="btn btn-next-slider" id="freedom-next">Continuar</button>
       </div>
     </div>
   </section>
@@ -185,8 +269,8 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
   <section class="screen q" data-index="2">
     <div class="screen-inner">
       <p class="step-num a-item a-1">03</p>
-      <h2 class="q-title a-item a-2">¿Puedes venir entre 3 y 5 veces?</h2>
-      <p class="q-sub a-item a-3">Estos proyectos no se terminan en una sola sesión. Necesito alguien que pueda volver con calma.</p>
+      <h2 class="q-title a-item a-2">¿Puedes asistir entre 3 y 5 sesiones?</h2>
+      <p class="q-sub a-item a-3">Estos proyectos no se terminan en una sola visita. Necesito disponibilidad real para volver.</p>
       <div class="options a-item a-4" data-q="sesiones">
         <button type="button" class="opt" data-value="si"><span class="letter">A</span> Sí, puedo comprometerme</button>
         <button type="button" class="opt" data-value="tal_vez"><span class="letter">B</span> Depende de las fechas</button>
@@ -198,12 +282,12 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
   <section class="screen q" data-index="3">
     <div class="screen-inner">
       <p class="step-num a-item a-1">04</p>
-      <h2 class="q-title a-item a-2">¿Te molesta que documente el proceso?</h2>
-      <p class="q-sub a-item a-3">Fotos y algo de video para el portafolio y redes. Nada invasivo; si algo no te gusta, lo hablamos.</p>
+      <h2 class="q-title a-item a-2">¿Puedo documentar el proceso?</h2>
+      <p class="q-sub a-item a-3">Fotos y video para portafolio e Instagram. Si algo te incomoda, lo conversamos.</p>
       <div class="options a-item a-4" data-q="contenido">
         <button type="button" class="opt" data-value="si"><span class="letter">A</span> Sí, sin problema</button>
-        <button type="button" class="opt" data-value="parcial"><span class="letter">B</span> Solo fotos, sin cara si se puede</button>
-        <button type="button" class="opt" data-value="no"><span class="letter">C</span> Prefiero no salir en contenido</button>
+        <button type="button" class="opt" data-value="parcial"><span class="letter">B</span> Solo fotos; sin rostro si es posible</button>
+        <button type="button" class="opt" data-value="no"><span class="letter">C</span> Prefiero no aparecer en contenido</button>
       </div>
     </div>
   </section>
@@ -212,9 +296,9 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
     <div class="screen-inner">
       <p class="step-num a-item a-1">05</p>
       <h2 class="q-title a-item a-2">Sobre el valor</h2>
-      <p class="q-sub a-item a-3">Cada sesión tiene un aporte de <strong style="color:var(--text);font-weight:600">$25.000 CLP</strong> solo para materiales. El trabajo del diseño y el tatuaje no se cobra en estos cupos. ¿Te parece bien?</p>
+      <p class="q-sub a-item a-3">Cada sesión tiene un aporte de <strong style="color:var(--text);font-weight:600">$25.000 CLP</strong> solo para materiales. El diseño y el trabajo no se cobran en estos cupos. ¿Te parece bien?</p>
       <div class="options a-item a-4" data-q="precio">
-        <button type="button" class="opt" data-value="si"><span class="letter">A</span> Sí, perfecto</button>
+        <button type="button" class="opt" data-value="si"><span class="letter">A</span> Sí, de acuerdo</button>
         <button type="button" class="opt" data-value="no"><span class="letter">B</span> Por ahora no</button>
       </div>
     </div>
@@ -224,7 +308,7 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
     <div class="screen-inner">
       <p class="step-num a-item a-1">06</p>
       <h2 class="q-title a-item a-2">¿Cómo te contacto?</h2>
-      <p class="q-sub a-item a-3">Si hay cupo y encajamos, te escribo yo. Sin mails automáticos.</p>
+      <p class="q-sub a-item a-3">Si hay cupo y el perfil encaja, te escribo yo. Sin respuestas automáticas.</p>
       <div class="a-item a-4">
         <label class="field-label" for="nombre">Nombre</label>
         <input class="line" id="nombre" type="text" autocomplete="name" placeholder="Tu nombre">
@@ -232,9 +316,9 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
         <input class="line" id="contacto" type="text" autocomplete="username" placeholder="+56 9… o @usuario">
         <label class="field-label" for="ciudad">Ciudad</label>
         <input class="line" id="ciudad" type="text" autocomplete="address-level2" placeholder="Ej. Viña del Mar">
-        <label class="field-label" for="nota">Algo que quieras contarme (opcional)</label>
-        <textarea class="line" id="nota" placeholder="Disponibilidad, comentarios, etc."></textarea>
-        <button type="button" class="btn" id="submit-btn" style="width:100%;margin-top:8px">Enviar</button>
+        <label class="field-label" for="nota">Comentario (opcional)</label>
+        <textarea class="line" id="nota" placeholder="Disponibilidad, preferencias, etc."></textarea>
+        <button type="button" class="btn" id="submit-btn" style="width:100%;margin-top:8px">Enviar postulación</button>
         <p class="err" id="error-msg"></p>
       </div>
     </div>
@@ -242,9 +326,9 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
 
   <section class="screen" data-screen="thanks">
     <div class="screen-inner">
-      <h2 class="intro-title a-item a-1">Gracias</h2>
+      <h2 class="intro-title a-item a-1">Postulación recibida</h2>
       <p class="intro-sub a-item a-2">
-        Ya llegó tu postulación. La reviso con calma y, si hay espacio y hacemos match, te escribo por WhatsApp o Instagram.
+        Gracias. Reviso cada caso con calma y, si hay espacio, te escribo por WhatsApp o Instagram.
       </p>
       <a class="btn a-item a-3" href="/">Volver al inicio</a>
     </div>
@@ -264,12 +348,42 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
   const TOTAL = 6;
   const order = ['intro', ...Array.from({length:TOTAL}, (_,i)=>'q:'+i), 'thanks'];
   let current = 0;
-  const answers = {};
+  const answers = { libertad: 3 };
+
+  const freedomLabels = {
+    1: 'Prefiero el diseño casi sin cambios',
+    2: 'Cambios menores de escala o detalle',
+    3: 'Adaptación equilibrada al cuerpo',
+    4: 'Bastante libertad de composición',
+    5: 'Máxima adaptación a mi anatomía'
+  };
+
+  const range = document.getElementById('freedom');
+  const valEl = document.getElementById('freedom-val');
+  const labelEl = document.getElementById('freedom-label');
+  const fillEl = document.getElementById('freedom-fill');
+
+  function updateFreedomUI(v){
+    valEl.textContent = v;
+    labelEl.textContent = freedomLabels[v] || '';
+    const pct = ((v - 1) / 4) * 100;
+    fillEl.style.width = pct + '%';
+    valEl.classList.remove('pulse');
+    void valEl.offsetWidth;
+    valEl.classList.add('pulse');
+    answers.libertad = v;
+  }
+  range.addEventListener('input', () => updateFreedomUI(+range.value));
+  updateFreedomUI(+range.value);
+
+  document.getElementById('freedom-next').addEventListener('click', () => {
+    answers.libertad = +range.value;
+    goTo(current + 1);
+  });
 
   function screenEl(key){
     if (key === 'intro' || key === 'thanks') return document.querySelector('.screen[data-screen="'+key+'"]');
-    const idx = key.split(':')[1];
-    return document.querySelector('.screen[data-index="'+idx+'"]');
+    return document.querySelector('.screen[data-index="'+key.split(':')[1]+'"]');
   }
 
   function questionKeyFor(idx){
@@ -307,7 +421,8 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
     prevBtn.style.visibility = 'visible';
     prevBtn.disabled = false;
     backHome.style.display = '';
-    if (idx === TOTAL - 1){
+    // step 0 is slider (has own continue); step 5 is form
+    if (idx === 0 || idx === TOTAL - 1){
       nextBtn.style.visibility = 'hidden';
     } else {
       nextBtn.style.visibility = 'visible';
@@ -328,23 +443,16 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
       btn.classList.add('selected');
       answers[group.dataset.q] = btn.dataset.value;
 
-      if (group.dataset.q === 'libertad' && btn.dataset.value === 'no'){
-        setTimeout(() => {
-          alert('Entendido. Estos cupos son para proyectos con propuesta creativa mía. Gracias por tu interés.');
-          goTo(0);
-        }, 260);
-        return;
-      }
       if (group.dataset.q === 'sesiones' && btn.dataset.value === 'no'){
         setTimeout(() => {
-          alert('Estos proyectos necesitan varias sesiones. Cuando tengas más tiempo, puedes volver a intentar.');
+          alert('Estos proyectos requieren varias sesiones. Cuando tengas más disponibilidad, puedes volver a postular.');
           goTo(0);
         }, 260);
         return;
       }
       if (group.dataset.q === 'contenido' && btn.dataset.value === 'no'){
         setTimeout(() => {
-          alert('Para estos cupos el registro en foto/video es parte del acuerdo. Gracias por ser claro.');
+          alert('Para estos cupos el registro en foto o video forma parte del acuerdo. Gracias por tu sinceridad.');
           goTo(0);
         }, 260);
         return;
@@ -381,7 +489,8 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
       contacto,
       ciudad: (document.getElementById('ciudad').value || '').trim(),
       nota: (document.getElementById('nota').value || '').trim(),
-      libertad_creativa: answers.libertad || '',
+      libertad_creativa_1_a_5: answers.libertad || range.value,
+      libertad_label: freedomLabels[answers.libertad] || '',
       zona: answers.zona || '',
       sesiones_3_a_5: answers.sesiones || '',
       contenido: answers.contenido || '',
@@ -401,13 +510,13 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
       errorMsg.textContent = 'No se pudo enviar. Prueba de nuevo en un momento.';
       errorMsg.style.display = 'block';
       btn.disabled = false;
-      btn.textContent = 'Enviar';
+      btn.textContent = 'Enviar postulación';
     }
   });
 
   let ty0 = null, tx0 = null;
   document.addEventListener('touchstart', e => {
-    if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) return;
+    if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.type === 'range')) return;
     ty0 = e.touches[0].clientY;
     tx0 = e.touches[0].clientX;
   }, { passive: true });
@@ -421,6 +530,7 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
     if (!key.startsWith('q:')) return;
     const idx = parseInt(key.split(':')[1], 10);
     if (dy < 0) {
+      if (idx === 0) { goTo(current + 1); return; }
       if (idx === TOTAL - 1) return;
       if (answers[questionKeyFor(idx)]) goTo(current + 1);
     } else if (current > 1) {
