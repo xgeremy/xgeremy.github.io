@@ -51,7 +51,7 @@ a.back-link:hover{opacity:1}
 .screen{
   position:absolute;inset:0;display:flex;flex-direction:column;
   text-align:center;
-  padding:calc(64px + env(safe-area-inset-top,0px)) 28px calc(96px + env(safe-area-inset-bottom,0px));
+  padding:calc(72px + env(safe-area-inset-top,0px)) 32px calc(96px + env(safe-area-inset-bottom,0px));
   opacity:0;pointer-events:none;visibility:hidden;
   overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
 }
@@ -59,7 +59,7 @@ a.back-link:hover{opacity:1}
 /* margin:auto centra cuando cabe y permite scroll cuando es más alto que la pantalla */
 .screen-inner{max-width:440px;width:100%;margin:auto}
 .screen.q .screen-inner,.screen.intro .screen-inner{text-align:left}
-.screen.intro .screen-inner{max-width:480px}
+.screen.intro{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
 
 .a-item{opacity:0;transform:translateY(16px)}
 .screen.active .a-item{animation:fadeInUp .7s var(--ease) forwards}
@@ -71,7 +71,7 @@ a.back-link:hover{opacity:1}
 
 .step-num,.kicker{
   font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--text-3);margin-bottom:18px;
+  color:var(--text-3);margin-bottom:22px;
 }
 .q-title{
   font-size:clamp(22px,5.5vw,30px);font-weight:700;letter-spacing:-.035em;
@@ -79,7 +79,7 @@ a.back-link:hover{opacity:1}
 }
 .q-sub{
   font-size:15px;font-weight:400;color:var(--text-2);line-height:1.5;
-  margin-bottom:28px;letter-spacing:-.015em;
+  margin-bottom:36px;letter-spacing:-.015em;
 }
 .q-sub strong{color:var(--text);font-weight:600}
 
@@ -140,26 +140,22 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
 .check span strong{color:var(--text);font-weight:600}
 
 .intro-title{
-  font-size:clamp(30px,8vw,44px);font-weight:700;letter-spacing:-.04em;
-  line-height:1.08;margin-bottom:14px;
+  font-size:clamp(34px,9vw,52px);font-weight:700;letter-spacing:-.045em;
+  line-height:1.04;margin-bottom:22px;
 }
 .screen:not(.intro) .intro-title{margin-bottom:14px}
 .intro-sub{
-  font-size:16px;font-weight:400;color:var(--text-2);line-height:1.55;
-  letter-spacing:-.015em;margin-bottom:28px;
+  font-size:17px;font-weight:400;color:var(--text-2);line-height:1.5;
+  letter-spacing:-.015em;margin-bottom:48px;
 }
 .intro-sub strong{color:var(--text);font-weight:600}
 
-.previews{display:flex;gap:8px;margin-bottom:28px}
-.previews span{width:56px;height:76px;border-radius:8px;overflow:hidden;background:#eee;display:block}
-.previews img{width:100%;height:100%;object-fit:cover;filter:blur(8px) brightness(1.05);transform:scale(1.12);opacity:.65}
-
-/* filas de contexto de la intro */
-.facts{margin-bottom:32px;border-bottom:1px solid var(--border)}
-.fact{padding:16px 0;border-top:1px solid var(--border)}
-.fact dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
-.fact dd{font-size:15px;line-height:1.5;color:var(--text);letter-spacing:-.015em}
-.fact dd em{font-style:normal;color:var(--text-2)}
+/* datos clave de la intro: líneas finas, mucho aire */
+.spec{margin-bottom:56px}
+.spec div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-top:1px solid var(--border)}
+.spec div:last-child{border-bottom:1px solid var(--border)}
+.spec dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.spec dd{font-size:15px;color:var(--text);text-align:right;letter-spacing:-.015em}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
@@ -170,7 +166,6 @@ input.line::placeholder,textarea.line::placeholder{color:var(--text-3)}
 @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);opacity:.9}}
 .btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .btn.block{width:100%}
-#start-btn{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 10px 28px rgba(0,0,0,.14)}
 
 .hint{font-size:12px;font-weight:500;color:var(--text-3);margin-top:16px;letter-spacing:-.01em}
 .privacy{font-size:12px;line-height:1.5;color:var(--text-3);margin-top:16px;text-align:left}
@@ -208,41 +203,20 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
 
 <div id="stage">
 
-  <!-- INTRO: contexto completo antes de preguntar nada -->
+  <!-- INTRO -->
   <section class="screen intro active" data-screen="intro">
     <div class="screen-inner">
-      <div class="previews a-item a-1" aria-hidden="true">
-        <span><img src="d1.jpg" alt=""></span>
-        <span><img src="d2.jpg" alt=""></span>
-        <span><img src="d3.jpg" alt=""></span>
-      </div>
-      <p class="kicker a-item a-1">Proyectos de portafolio · Solo 3 cupos</p>
+      <p class="kicker a-item a-1">Solo 3 cupos</p>
       <h1 class="intro-title a-item a-2">Estoy actualizando mi portafolio.</h1>
-      <p class="intro-sub a-item a-2">
-        Voy a renovar mi trabajo y a dirigir mi <strong>nueva identidad visual</strong>. Para lograrlo abro <strong>3 cupos</strong> de tatuaje a un costo muy bajo, con personas que quieran ser parte del proyecto.
-      </p>
+      <p class="intro-sub a-item a-3">Voy a renovar mi trabajo y a dirigir mi nueva identidad visual, junto a personas que quieran ser parte del proyecto.</p>
 
-      <dl class="facts a-item a-3">
-        <div class="fact">
-          <dt>Qué es</dt>
-          <dd>Un proyecto de <strong>brazo completo o pierna completa</strong>. Es el trabajo con el que voy a actualizar mi portafolio. <em>Los diseños aún no son públicos.</em></dd>
-        </div>
-        <div class="fact">
-          <dt>Qué necesito de ti</dt>
-          <dd>Tiempo libre para asistir a <strong>3 a 5 sesiones</strong>, y tu autorización para mostrar el proceso y grabar contenido.</dd>
-        </div>
-        <div class="fact">
-          <dt>Cuánto cuesta</dt>
-          <dd>Un precio <strong>simbólico</strong>: solo se cobran los materiales (<strong>$25.000 CLP por sesión</strong>). El diseño y el tatuaje no se cobran.</dd>
-        </div>
-        <div class="fact">
-          <dt>Cómo sigue</dt>
-          <dd>Respondes 5 preguntas, en menos de un minuto. Si el perfil encaja, te escribo yo.</dd>
-        </div>
+      <dl class="spec a-item a-3">
+        <div><dt>Formato</dt><dd>Brazo o pierna completa</dd></div>
+        <div><dt>Sesiones</dt><dd>3 a 5</dd></div>
+        <div><dt>Costo</dt><dd>Simbólico, solo materiales</dd></div>
       </dl>
 
       <button type="button" class="btn block a-item a-4" id="start-btn">Quiero postular</button>
-      <p class="hint a-item a-4">Menos de un minuto · Viña del Mar / Valparaíso</p>
     </div>
   </section>
 
@@ -251,7 +225,7 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     <div class="screen-inner">
       <div class="step-num a-item a-1">01 / 05</div>
       <h2 class="q-title a-item a-2">¿Cómo te gustaría participar en el diseño?</h2>
-      <p class="q-sub a-item a-2">Este proyecto define mi nueva identidad visual, así que la dirección creativa es mía. Esto me ayuda a saber cómo trabajar contigo.</p>
+      <p class="q-sub a-item a-2">La dirección creativa del proyecto es mía. Esto me ayuda a saber cómo trabajar contigo.</p>
       <div class="meter a-item a-3" aria-hidden="true"><i id="meter-fill"></i></div>
       <div class="options a-item a-3" data-q="direccion">
         <button type="button" class="opt" data-value="1" aria-pressed="false"><span class="letter">A</span> Quiero decidir los detalles del diseño</button>
@@ -281,7 +255,7 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     <div class="screen-inner">
       <div class="step-num a-item a-1">03 / 05</div>
       <h2 class="q-title a-item a-2">¿Cuánto tiempo libre tienes?</h2>
-      <p class="q-sub a-item a-2">El proyecto toma entre 3 y 5 sesiones. Necesito saber si tu agenda tiene espacio para asistir con calma.</p>
+      <p class="q-sub a-item a-2">El proyecto toma entre 3 y 5 sesiones.</p>
       <div class="options a-item a-3" data-q="tiempo">
         <button type="button" class="opt" data-value="mucha" aria-pressed="false"><span class="letter">A</span> Tengo bastante tiempo libre</button>
         <button type="button" class="opt" data-value="algo" aria-pressed="false"><span class="letter">B</span> Tengo algo; depende de las fechas</button>
@@ -298,7 +272,7 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     <div class="screen-inner">
       <div class="step-num a-item a-1">04 / 05</div>
       <h2 class="q-title a-item a-2">Sobre el costo</h2>
-      <p class="q-sub a-item a-2">Es un precio <strong>simbólico</strong>: solo se cobran los materiales, <strong>$25.000 CLP por sesión</strong> (entre $75.000 y $125.000 en total). El diseño y el tatuaje no se cobran en estos cupos.</p>
+      <p class="q-sub a-item a-2">Es un precio <strong>simbólico</strong>: solo se cobran los materiales, <strong>$25.000 CLP por sesión</strong>. El diseño y el tatuaje no se cobran.</p>
       <div class="options a-item a-3" data-q="precio">
         <button type="button" class="opt" data-value="si" aria-pressed="false"><span class="letter">A</span> De acuerdo</button>
         <button type="button" class="opt" data-value="no" aria-pressed="false"><span class="letter">B</span> Por ahora no</button>
@@ -314,7 +288,7 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     <div class="screen-inner">
       <div class="step-num a-item a-1">05 / 05</div>
       <h2 class="q-title a-item a-2">Tus datos</h2>
-      <p class="q-sub a-item a-2">Si el perfil encaja, te contacto por WhatsApp o Instagram.</p>
+      <p class="q-sub a-item a-2">Si el perfil encaja, te escribo.</p>
       <div class="a-item a-3">
         <label class="field-label" for="nombre">Nombre</label>
         <input class="line" id="nombre" type="text" autocomplete="name" placeholder="Tu nombre">
@@ -342,7 +316,7 @@ body.on-intro #navbar,body.on-thanks #navbar{display:none}
     <div class="screen-inner">
       <h2 class="intro-title a-item a-1">Listo</h2>
       <p class="intro-sub a-item a-2">
-        Recibí tu postulación. Son solo 3 cupos: reviso todas y, si el perfil encaja, te escribo.
+        Recibí tu postulación. Si el perfil encaja, te escribo.
       </p>
       <a class="btn a-item a-3" href="/">Volver al inicio</a>
     </div>
