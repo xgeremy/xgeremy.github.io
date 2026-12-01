@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gift Card — XGEREMY™</title>
+<meta name="description" content="Gift Card XGEREMY. Una sesión de tatuaje.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://xgeremy.work/g/01/">
+<link rel="icon" type="image/png" href="https://i.imgur.com/cFOFY4I.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --bg:#ffffff;
+  --text:#050505;
+  --text-2:#86868b;
+  --text-3:#a1a1a6;
+  --line:rgba(5,5,5,.14);
+  --soft:#f2f2f3;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:20px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;min-height:100dvh;
+  display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none}
+
+/* Top bar */
+.top{
+  padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 14px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.top a{
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-2);
+}
+.top .mark{
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* Main */
+.main{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:12px var(--pad) 40px;
+  max-width:520px;margin:0 auto;width:100%;
+}
+
+.kicker{
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-2);margin-bottom:28px;text-align:center;
+}
+
+/* 3D Card */
+.card-perspective{
+  perspective:1000px;
+  width:min(100%,360px);
+  aspect-ratio:1.586;
+  margin:0 auto 36px;
+}
+.credit-card{
+  position:relative;width:100%;height:100%;
+  background:linear-gradient(145deg,#0a0a0a 0%,#1a1a1a 50%,#0d0d0d 100%);
+  border-radius:16px;
+  box-shadow:
+    0 24px 48px -12px rgba(0,0,0,.45),
+    0 8px 16px -8px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  transform-style:preserve-3d;
+  will-change:transform;
+  overflow:hidden;
+  cursor:grab;
+  border:1px solid rgba(255,255,255,.06);
+  touch-action:none;
+}
+.credit-card:active{cursor:grabbing}
+
+.hologram-layer{
+  position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.22) 32%,transparent 44%);
+  background-size:280% 280%;
+  background-position:50% 50%;
+  z-index:2;mix-blend-mode:overlay;pointer-events:none;
+}
+
+.card-inner{
+  position:relative;z-index:3;padding:22px 24px;
+  height:100%;display:flex;flex-direction:column;justify-content:space-between;
+  color:#fff;
+}
+
+.card-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  transform:translateZ(28px);
+}
+.logo-g{
+  width:36px;height:36px;border:1.5px solid rgba(255,255,255,.85);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;letter-spacing:-.02em;
+}
+.amount{
+  font-size:clamp(28px,8vw,34px);font-weight:700;letter-spacing:-.03em;
+  line-height:1;
+}
+
+.card-mid{
+  transform:translateZ(36px);
+  margin:auto 0;
+}
+.card-mid .title{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  opacity:.55;margin-bottom:6px;
+}
+.card-mid .for{
+  font-size:15px;font-weight:500;letter-spacing:-.01em;
+  opacity:.9;
+}
+.card-mid .for.empty{
+  opacity:.35;font-style:normal;
+}
+
+.card-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  transform:translateZ(22px);
+}
+.card-bottom .tag{
+  font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  opacity:.45;
+}
+.card-bottom .chip-label{
+  font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  opacity:.4;text-align:right;
+}
+
+/* Copy */
+.copy{
+  text-align:center;width:100%;
+}
+.copy h1{
+  font-size:clamp(22px,5.5vw,28px);font-weight:700;letter-spacing:-.03em;
+  line-height:1.15;margin-bottom:10px;
+}
+.copy p.lead{
+  font-size:15px;font-weight:400;line-height:1.45;color:var(--text-2);
+  max-width:320px;margin:0 auto 28px;
+}
+
+.meta{
+  display:flex;flex-direction:column;gap:10px;
+  width:100%;max-width:340px;margin:0 auto 32px;
+  padding:18px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.meta-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:13px;
+}
+.meta-row span:first-child{color:var(--text-2);font-weight:500}
+.meta-row span:last-child{font-weight:600;letter-spacing:-.01em}
+
+.cta{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:340px;min-height:54px;margin:0 auto;
+  background:var(--text);color:#fff;
+  border-radius:12px;
+  font-size:16px;font-weight:700;letter-spacing:-.02em;
+  transition:opacity .2s,transform .2s;
+}
+.cta:active{opacity:.85;transform:scale(.98)}
+.cta.disabled{
+  background:var(--soft);color:var(--text-3);pointer-events:none;
+}
+
+.note{
+  margin-top:20px;font-size:12px;color:var(--text-3);text-align:center;
+  line-height:1.4;
+}
+
+.footer{
+  padding:16px var(--pad) calc(20px + env(safe-area-inset-bottom,0px));
+  text-align:center;
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-3);
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="/">← XGEREMY</a>
+  <span class="mark">Gift Card</span>
+</header>
+
+<main class="main">
+  <p class="kicker">Tarjeta de regalo</p>
+
+  <div class="card-perspective">
+    <div class="credit-card" id="credit-card">
+      <div class="hologram-layer" id="hologram"></div>
+      <div class="card-inner">
+        <div class="card-top">
+          <div class="logo-g">G</div>
+          <div class="amount">$50</div>
+        </div>
+        <div class="card-mid">
+          <div class="title">Gift Card ©</div>
+          <div class="for empty" id="recipient">Sin asignar</div>
+        </div>
+        <div class="card-bottom">
+          <div class="tag">Lista para usar</div>
+          <div class="chip-label">Chip inteligente<br>integrado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy">
+    <h1>Tu sesión te espera</h1>
+    <p class="lead">Esta gift card cubre $50.000 CLP en una sesión de tatuaje conmigo.</p>
+  </div>
+
+  <div class="meta">
+    <div class="meta-row">
+      <span>Valor</span>
+      <span>$50.000 CLP</span>
+    </div>
+    <div class="meta-row">
+      <span>Vigencia</span>
+      <span>6 meses desde activación</span>
+    </div>
+    <div class="meta-row">
+      <span>Estado</span>
+      <span id="status">Pendiente de activación</span>
+    </div>
+  </div>
+
+  <a class="cta disabled" id="cta" href="#">Escribir por WhatsApp</a>
+  <p class="note">Cuando la tarjeta esté activada con tu nombre,<br>podrás canjearla desde aquí.</p>
+</main>
+
+<footer class="footer">XGEREMY™ · Viña del Mar</footer>
+
+<script>
+(function(){
+  const card = document.getElementById('credit-card');
+  const hologram = document.getElementById('hologram');
+  if (!card) return;
+
+  let rect = null;
+  function updateRect(){ rect = card.getBoundingClientRect(); }
+
+  function applyTilt(clientX, clientY){
+    if (!rect) updateRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const rotateX = ((y - cy) / cy) * -14;
+    const rotateY = ((x - cx) / cx) * 14;
+    card.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+    const bgX = (x / rect.width) * 100;
+    const bgY = (y / rect.height) * 100;
+    hologram.style.backgroundPosition = bgX + '% ' + bgY + '%';
+  }
+
+  function resetTilt(){
+    card.style.transition = 'transform .5s ease';
+    hologram.style.transition = 'background-position .5s ease';
+    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    hologram.style.backgroundPosition = '50% 50%';
+  }
+
+  function clearTransition(){
+    card.style.transition = 'none';
+    hologram.style.transition = 'none';
+  }
+
+  card.addEventListener('mouseenter', function(){
+    updateRect();
+    clearTransition();
+  });
+  card.addEventListener('mousemove', function(e){
+    applyTilt(e.clientX, e.clientY);
+  });
+  card.addEventListener('mouseleave', resetTilt);
+
+  // Touch
+  card.addEventListener('touchstart', function(e){
+    updateRect();
+    clearTransition();
+  }, {passive:true});
+  card.addEventListener('touchmove', function(e){
+    if (!e.touches[0]) return;
+    applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+  }, {passive:true});
+  card.addEventListener('touchend', resetTilt);
+  card.addEventListener('touchcancel', resetTilt);
+
+  window.addEventListener('resize', updateRect);
+})();
+</script>
+</body>
+</html>
