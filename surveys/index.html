@@ -53,6 +53,7 @@ a.back-link:hover{opacity:1}
 textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--glass-bdr);color:var(--text);font-family:var(--font);font-size:19px;font-weight:300;letter-spacing:-.01em;padding:10px 2px;resize:none;outline:none;transition:border-color .3s;margin-top:6px}
 textarea:focus{border-color:var(--accent)}
 textarea::placeholder{color:var(--text-3)}
+textarea.long{font-size:17px;line-height:1.45;min-height:112px;max-height:42vh;overflow-y:auto;padding:12px 2px}
 .hint{font-size:12px;font-weight:500;color:var(--text-3);margin-top:10px}
 
 .name-input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--glass-bdr);color:var(--text);font-family:var(--font);font-size:16px;font-weight:400;letter-spacing:-.01em;padding:12px 2px;outline:none;transition:border-color .3s;margin-bottom:26px;text-align:center}
@@ -103,7 +104,7 @@ textarea::placeholder{color:var(--text-3)}
   <section class="screen active" data-screen="intro">
     <div class="screen-inner">
       <h1 class="intro-title a-item a-1">¿Cómo estuvo tu sesión?</h1>
-      <p class="intro-sub a-item a-2">Tu opinión me ayuda a mejorar cada sesión. Son 8 preguntas rápidas, anónimo si prefieres no dejar tu nombre.</p>
+      <p class="intro-sub a-item a-2">Tu opinión me ayuda a mejorar cada sesión. Son 12 preguntas, las últimas 5 opcionales. Anónimo si prefieres no dejar tu nombre.</p>
       <input type="text" id="nombre-input" class="name-input a-item a-3" placeholder="Tu nombre (opcional)" autocomplete="name">
       <button class="btn a-item a-3" id="start-btn">Empezar</button>
     </div>
@@ -112,7 +113,7 @@ textarea::placeholder{color:var(--text-3)}
   <!-- Q1 -->
   <section class="screen q" data-screen="q" data-index="0">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">01 / 08</div>
+      <div class="step-num a-item a-1">01 / 12</div>
       <h2 class="q-title a-item a-2">¿Qué tan satisfech@ quedaste con la experiencia general?</h2>
       <p class="q-sub a-item a-2">Pensando en la sesión completa, de principio a fin.</p>
       <div class="options a-item a-3" data-q="satisfaccion_general">
@@ -128,7 +129,7 @@ textarea::placeholder{color:var(--text-3)}
   <!-- Q2 -->
   <section class="screen q" data-screen="q" data-index="1">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">02 / 08</div>
+      <div class="step-num a-item a-1">02 / 12</div>
       <h2 class="q-title a-item a-2">¿Qué tan fácil fue llegar y encontrar el estudio?</h2>
       <p class="q-sub a-item a-2">Ubicación, accesibilidad, indicaciones para llegar.</p>
       <div class="options a-item a-3" data-q="ubicacion">
@@ -144,7 +145,7 @@ textarea::placeholder{color:var(--text-3)}
   <!-- Q3 -->
   <section class="screen q" data-screen="q" data-index="2">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">03 / 08</div>
+      <div class="step-num a-item a-1">03 / 12</div>
       <h2 class="q-title a-item a-2">¿Cómo calificarías las instalaciones del estudio?</h2>
       <p class="q-sub a-item a-2">Baño, higiene, orden y comodidad del espacio.</p>
       <div class="options a-item a-3" data-q="instalaciones">
@@ -160,7 +161,7 @@ textarea::placeholder{color:var(--text-3)}
   <!-- Q4 -->
   <section class="screen q" data-screen="q" data-index="3">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">04 / 08</div>
+      <div class="step-num a-item a-1">04 / 12</div>
       <h2 class="q-title a-item a-2">¿Cómo te sentiste durante la sesión?</h2>
       <p class="q-sub a-item a-2">Comodidad, ambiente, manejo del dolor.</p>
       <div class="options a-item a-3" data-q="comodidad">
@@ -176,7 +177,7 @@ textarea::placeholder{color:var(--text-3)}
   <!-- Q5 -->
   <section class="screen q" data-screen="q" data-index="4">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">05 / 08</div>
+      <div class="step-num a-item a-1">05 / 12</div>
       <h2 class="q-title a-item a-2">¿Qué tan claro quedó el proceso, sin dudas pendientes?</h2>
       <p class="q-sub a-item a-2">Explicación del diseño, cuidados y pasos de la sesión.</p>
       <div class="options a-item a-3" data-q="claridad_proceso">
@@ -192,7 +193,7 @@ textarea::placeholder{color:var(--text-3)}
   <!-- Q6 -->
   <section class="screen q" data-screen="q" data-index="5">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">06 / 08</div>
+      <div class="step-num a-item a-1">06 / 12</div>
       <h2 class="q-title a-item a-2">Al terminar, ¿qué tan satisfech@ quedaste con el resultado?</h2>
       <p class="q-sub a-item a-2">El tatuaje ya terminado, tal como quedó en tu piel.</p>
       <div class="options a-item a-3" data-q="satisfaccion_resultado">
@@ -208,7 +209,7 @@ textarea::placeholder{color:var(--text-3)}
   <!-- Q7 -->
   <section class="screen q" data-screen="q" data-index="6">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">07 / 08</div>
+      <div class="step-num a-item a-1">07 / 12</div>
       <h2 class="q-title a-item a-2">¿Qué tan probable es que me recomiendes con un amigo?</h2>
       <p class="q-sub a-item a-2">Sé honest@, así puedo mejorar de verdad.</p>
       <div class="options a-item a-3" data-q="recomendacion">
@@ -221,10 +222,62 @@ textarea::placeholder{color:var(--text-3)}
     </div>
   </section>
 
-  <!-- Q8 open -->
-  <section class="screen q" data-screen="q" data-index="7">
+  <!-- Q8 · abierta, opcional -->
+  <section class="screen q" data-screen="q" data-index="7" data-open="1">
     <div class="screen-inner">
-      <div class="step-num a-item a-1">08 / 08</div>
+      <div class="step-num a-item a-1">08 / 12</div>
+      <h2 class="q-title a-item a-2">¿Qué viste en mi perfil que te hizo escribirme? ¿Y qué casi te hace no escribir?</h2>
+      <p class="q-sub a-item a-2">Opcional. Escribe con tus propias palabras.</p>
+      <div class="a-item a-3">
+        <textarea id="por_que_escribi" class="long" rows="4" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="btn" data-open-next style="margin-top:26px">Omitir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q9 · abierta, opcional -->
+  <section class="screen q" data-screen="q" data-index="8" data-open="1">
+    <div class="screen-inner">
+      <div class="step-num a-item a-1">09 / 12</div>
+      <h2 class="q-title a-item a-2">Cuando te pedí zona y referencias, ¿cómo lo sentiste?</h2>
+      <p class="q-sub a-item a-2">Alivio, fricción u otra cosa. Opcional.</p>
+      <div class="a-item a-3">
+        <textarea id="zona_referencias" class="long" rows="4" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="btn" data-open-next style="margin-top:26px">Omitir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q10 · abierta, opcional -->
+  <section class="screen q" data-screen="q" data-index="9" data-open="1">
+    <div class="screen-inner">
+      <div class="step-num a-item a-1">10 / 12</div>
+      <h2 class="q-title a-item a-2">Si tuvieras que describirme a un amigo en una frase, ¿qué le dirías?</h2>
+      <p class="q-sub a-item a-2">Opcional. Con tus propias palabras.</p>
+      <div class="a-item a-3">
+        <textarea id="descripcion_amigo" class="long" rows="4" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="btn" data-open-next style="margin-top:26px">Omitir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q11 · abierta, opcional -->
+  <section class="screen q" data-screen="q" data-index="10" data-open="1">
+    <div class="screen-inner">
+      <div class="step-num a-item a-1">11 / 12</div>
+      <h2 class="q-title a-item a-2">¿Qué habría hecho todo más fácil, antes o durante la sesión?</h2>
+      <p class="q-sub a-item a-2">Opcional.</p>
+      <div class="a-item a-3">
+        <textarea id="que_habria_ayudado" class="long" rows="4" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <button class="btn" data-open-next style="margin-top:26px">Omitir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q12 open (sugerencias) -->
+  <section class="screen q" data-screen="q" data-index="11">
+    <div class="screen-inner">
+      <div class="step-num a-item a-1">12 / 12</div>
       <h2 class="q-title a-item a-2">¿Algo que te gustaría que mejore para la próxima?</h2>
       <p class="q-sub a-item a-2">Opcional, pero toda sugerencia suma.</p>
       <div class="a-item a-3">
@@ -256,7 +309,7 @@ textarea::placeholder{color:var(--text-3)}
 <script>
 (function(){
   const FORM_ENDPOINT = "https://formspree.io/f/xaeywrdg";
-  const TOTAL = 8;
+  const TOTAL = 12;
   const order = ['intro', ...Array.from({length:TOTAL}, (_,i)=>'q:'+i), 'thanks'];
   let current = 0;
   const answers = {};
@@ -304,10 +357,23 @@ textarea::placeholder{color:var(--text-3)}
       nextBtn.style.visibility = 'hidden';
     } else {
       nextBtn.style.visibility = 'visible';
+      const isOpen = screenEl(key).dataset.open === '1';
       const answered = !!answers[questionKeyFor(idx)];
-      nextBtn.disabled = !answered;
+      nextBtn.disabled = isOpen ? false : !answered;
     }
   }
+
+  // preguntas abiertas opcionales: el botón dice "Omitir" si está vacío y "Continuar" si hay texto
+  document.querySelectorAll('.screen[data-open="1"]').forEach(function(sc){
+    var ta = sc.querySelector('textarea'), btn = sc.querySelector('[data-open-next]');
+    if(!ta) return;
+    function grow(){ ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, window.innerHeight * 0.42) + 'px'; }
+    ta.addEventListener('input', function(){
+      if(btn) btn.textContent = ta.value.trim() ? 'Continuar' : 'Omitir';
+      grow();
+    });
+    if(btn) btn.addEventListener('click', function(){ goTo(current+1); });
+  });
 
   var sb=document.getElementById('start-btn'); if(sb) sb.addEventListener('click', ()=> goTo(1));
   document.getElementById('nav-prev').addEventListener('click', ()=> goTo(current-1));
@@ -353,6 +419,10 @@ textarea::placeholder{color:var(--text-3)}
       claridad_proceso: answers.claridad_proceso || '',
       satisfaccion_resultado: answers.satisfaccion_resultado || '',
       recomendacion: answers.recomendacion || '',
+      por_que_escribi: document.getElementById('por_que_escribi').value,
+      zona_referencias: document.getElementById('zona_referencias').value,
+      descripcion_amigo: document.getElementById('descripcion_amigo').value,
+      que_habria_ayudado: document.getElementById('que_habria_ayudado').value,
       comentario: document.getElementById('comentario').value || '',
       fecha: new Date().toISOString()
     };
