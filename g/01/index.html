@@ -35,8 +35,8 @@
   --ease-out:cubic-bezier(.22,1,.36,1);
   --pad:22px;
   /* acordeón fijado al pie de la primera pantalla */
-  --bar:64px;
-  --gap:calc(10px + env(safe-area-inset-bottom,0px));
+  --bar:48px;
+  --gap:calc(14px + env(safe-area-inset-bottom,0px));
 }
 html{-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:light}
 body{
@@ -110,10 +110,9 @@ a{color:inherit;text-decoration:none}
 }
 .app.revealed .top{animation:rise .55s var(--ease-out) .05s forwards}
 .top a{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
-.top .mark{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 
 .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 var(--pad)}
-.balance{display:flex;justify-content:center;opacity:0;transform:translateY(18px)}
+.balance{display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(18px)}
 .app.revealed .balance{animation:rise .7s var(--ease-out) .2s forwards}
 
 /* Bloque del monto (el botón es el GlassActionButton de Liquid Glass; el resto, texto) */
@@ -138,38 +137,36 @@ a{color:inherit;text-decoration:none}
   background:#171717;color:#fff;font-weight:600;font-size:15px;
 }
 
-/* Acordeón al pie de la primera pantalla; al abrirse crece hacia abajo y no mueve el centro */
+/* Acordeón al pie de la primera pantalla: texto pequeño (como el CLP) con un triangulito; al abrirse crece hacia abajo y no mueve el centro */
 .acc{
   position:relative;z-index:3;max-width:420px;margin:calc(-1 * (var(--bar) + var(--gap))) auto 0;padding:0 var(--pad);
-  opacity:0;scroll-margin-top:28px;
+  text-align:center;opacity:0;
 }
 .app.revealed .acc{animation:fade .55s var(--ease-out) .9s forwards}
-.acc-inner-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .acc-head{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
-  height:var(--bar);text-align:left;font-family:var(--geist);font-size:16px;font-weight:600;letter-spacing:-.015em;color:var(--text);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-width:44px;height:var(--bar);padding:0 10px;
+  font-family:var(--geist);font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1;color:var(--text-2);
+  transition:color .25s;
 }
-.acc-icon{position:relative;width:14px;height:14px;flex-shrink:0;color:var(--text-2)}
-.acc-icon::before,.acc-icon::after{
-  content:"";position:absolute;left:0;right:0;top:50%;height:1.6px;margin-top:-.8px;border-radius:2px;background:currentColor;
-  transition:transform .35s var(--ease);
-}
-.acc-icon::after{transform:rotate(90deg)}
-.acc.open .acc-icon::after{transform:rotate(0)}
+.acc-tri{flex-shrink:0;transition:transform .35s var(--ease)}
+.acc.open .acc-tri{transform:rotate(90deg)}
+.acc.open .acc-head{color:var(--text)}
+@media (hover:hover) and (pointer:fine){.acc-head:hover{color:var(--text)}}
 .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
 .acc.open .acc-panel{grid-template-rows:1fr}
 .acc-panel > div{overflow:hidden}
-.acc-body{padding:0 0 22px;font-size:15px;line-height:1.6;letter-spacing:-.01em;color:var(--text-2)}
+.acc-body{max-width:300px;margin:0 auto;padding:2px 0 28px;font-size:14px;line-height:1.6;letter-spacing:-.01em;color:var(--text-2)}
 
-/* Datos de la tarjeta: debajo del acordeón */
-.info{max-width:420px;margin:0 auto;padding:36px var(--pad) calc(48px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center}
-.meta{width:100%;max-width:280px;display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--line)}
+/* Vigencia y estado: justo debajo del saldo, dentro del bloque centrado */
+.meta{width:min(280px,100%);margin-top:34px;display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--line)}
 .meta-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
 .meta-row span:first-child{color:var(--text-2);font-weight:500}
 .meta-row span:last-child{font-weight:600;letter-spacing:-.01em}
 .meta-row .status{display:inline-flex;align-items:center;gap:6px}
 .meta-row .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
-.note{margin-top:18px;font-size:12px;color:var(--text-3);text-align:center;line-height:1.4}
+.info{max-width:420px;margin:0 auto;padding:calc(var(--gap) + 40px) var(--pad) calc(48px + env(safe-area-inset-bottom,0px))}
+.note{font-size:12px;color:var(--text-3);text-align:center;line-height:1.4}
 </style>
 </head>
 <body>
@@ -193,7 +190,6 @@ a{color:inherit;text-decoration:none}
   <section class="hero">
     <header class="top">
       <a href="/">← XGEREMY</a>
-      <span class="mark">Gift Card</span>
     </header>
     <div class="center">
       <div class="balance" id="balance">
@@ -206,29 +202,27 @@ a{color:inherit;text-decoration:none}
             <p class="gg-saldo">Tienes $50.000 de saldo disponible para tu próximo tatuaje</p>
           </div>
         </div>
+      <div class="meta">
+        <div class="meta-row"><span>Vigencia</span><span>01 dic 2026 → 01 jun 2027</span></div>
+        <div class="meta-row"><span>Estado</span><span class="status">Activa</span></div>
       </div>
+        </div>
     </div>
   </section>
 
   <section class="acc" id="acc">
-    <div class="acc-inner-wrap">
-      <button type="button" class="acc-head" id="acc-head" aria-expanded="false" aria-controls="acc-panel">
-        <span>¿Cómo usar mi gift card?</span>
-        <span class="acc-icon" aria-hidden="true"></span>
-      </button>
-      <div class="acc-panel" id="acc-panel" role="region" aria-labelledby="acc-head">
-        <div>
-          <p class="acc-body">Texto por definir.</p>
-        </div>
+    <button type="button" class="acc-head" id="acc-head" aria-expanded="false" aria-controls="acc-panel">
+      <svg class="acc-tri" width="8" height="10" viewBox="0 0 8 10" aria-hidden="true"><path d="M1.3 1.5v7L6.8 5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <span>¿Cómo usar mi gift card?</span>
+    </button>
+    <div class="acc-panel" id="acc-panel" role="region" aria-labelledby="acc-head">
+      <div>
+        <p class="acc-body">Texto por definir.</p>
       </div>
     </div>
   </section>
 
   <section class="info">
-    <div class="meta">
-      <div class="meta-row"><span>Vigencia</span><span>01 dic 2026 → 01 jun 2027</span></div>
-      <div class="meta-row"><span>Estado</span><span class="status">Activa</span></div>
-    </div>
     <p class="note">Válida por 6 meses · No transferible · Solo para sesiones conmigo</p>
   </section>
 </div>
@@ -256,7 +250,12 @@ a{color:inherit;text-decoration:none}
     const open = acc.classList.toggle('open');
     accHead.setAttribute('aria-expanded', open ? 'true' : 'false');
     // Al abrirse, sube hasta dejar a la vista el título y el texto (el acordeón queda al pie de la pantalla).
-    if (open) setTimeout(function(){ acc.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+    if (open) setTimeout(function(){
+      const inner = document.querySelector('#acc-panel > div');
+      const need = inner.scrollHeight + 24;                  // lo que mide el texto
+      const room = accHead.getBoundingClientRect().top - 64;  // lo máximo que puede subir sin perder el título
+      window.scrollTo({ top: window.scrollY + Math.max(0, Math.min(need, room)), behavior: 'smooth' });
+    }, 80);
   });
 
   let opened = false;
