@@ -1,40 +1,48 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Gift Card — XGEREMY™</title>
 <meta name="description" content="Gift Card XGEREMY. Una sesión de tatuaje.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://xgeremy.work/g/01/">
 <link rel="icon" type="image/png" href="https://i.imgur.com/cFOFY4I.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- El orden de capas: el reset de la página queda por debajo de las utilidades de Tailwind (si no, `*{padding:0}` anularía el relleno del botón). -->
+<style>@layer reset, theme, base, components, utilities;</style>
+<link rel="preload" as="font" type="font/woff2" href="/g/assets/geist-latin-wght-normal.woff2?v=1" crossorigin>
+<link rel="stylesheet" href="/g/assets/glass.css?v=1">
 <style>
+@layer reset{
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none}
+}
 :root{
   --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --bg:#ffffff;
-  --text:#050505;
-  --text-2:#86868b;
-  --text-3:#a1a1a6;
-  --soft:#f5f5f7;
+  --bg:#000000;
+  --text:#ffffff;
+  --text-2:#8e8e93;
+  --text-3:#636366;
+  --soft:#1c1c1e;
+  --line:rgba(255,255,255,.12);
+  --green:#30d158;
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-out:cubic-bezier(.22,1,.36,1);
-  --spring:cubic-bezier(.34,1.4,.64,1);
   --pad:22px;
 }
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--bg);height:100%}
+html{-webkit-text-size-adjust:100%;background:var(--bg);height:100%;color-scheme:dark}
 body{
   font-family:var(--font);background:var(--bg);color:var(--text);
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  -webkit-tap-highlight-color:transparent;min-height:100dvh;
-  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;min-height:100dvh;overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none}
 
+/* ——— Intro: desliza para abrir ——— */
 .intro{
   position:fixed;inset:0;z-index:40;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -70,8 +78,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .slide.done .slide-label,.slide.dragging .slide-label{opacity:0}
 .slide-handle{
   position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;
-  background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;
-  cursor:grab;will-change:transform;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .2s ease;
+  background:var(--text);color:#000;display:flex;align-items:center;justify-content:center;
+  cursor:grab;will-change:transform;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:background .2s ease;
 }
 .slide-handle:active{cursor:grabbing}
 .slide-handle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -79,25 +87,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .slide.done .slide-handle .ico-arrow{display:none}
 .slide.done .slide-handle .ico-check{display:block}
 .slide.done .slide-fill{width:100% !important}
-.slide.done .slide-handle{background:#22c55e}
+.slide.done .slide-handle{background:var(--green)}
 
 @keyframes rise{to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes fade{to{opacity:1}}
 
-.app{
-  min-height:100dvh;display:flex;flex-direction:column;
-  opacity:0;pointer-events:none;
-  transform-origin:50% 55%;will-change:transform,filter;
-}
+/* ——— Pantalla de la tarjeta ——— */
+.app{min-height:100dvh;display:flex;flex-direction:column;opacity:0;pointer-events:none}
 .app.show{opacity:1;pointer-events:auto}
-.app.leaning{
-  transition:transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease;
-  transform:scale(.94) translateY(12px);filter:brightness(.92);
-}
-.app.struck{
-  transition:transform .18s cubic-bezier(.4,0,.2,1), filter .18s ease;
-  transform:scale(.88) translateY(18px);filter:brightness(.85);
-}
 
 .top{
   padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 14px;
@@ -114,76 +111,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   max-width:420px;margin:0 auto;width:100%;
 }
 
-.balance{width:100%;text-align:center;opacity:0;transform:translateY(18px);position:relative}
+.balance{width:100%;display:flex;justify-content:center;opacity:0;transform:translateY(18px)}
 .app.revealed .balance{animation:rise .7s var(--ease-out) .2s forwards}
 
-.balance-amount{
-  font-size:clamp(40px,11vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:28px;
-  transition:opacity .4s ease, transform .4s ease;
+/* Bloque del monto (el botón es el GlassActionButton de Liquid Glass; el resto, texto) */
+.gg-wrap{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.gg-amount{
+  font-size:clamp(40px,11vw,56px);font-weight:600;letter-spacing:-.025em;line-height:1;
+  font-variant-numeric:tabular-nums;color:#fff;
 }
-.balance.done .balance-amount{opacity:0;transform:translateY(-10px);height:0;margin:0;overflow:hidden}
-
-.usar{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-width:min(100%,220px);min-height:52px;padding:0 24px 0 28px;
-  border-radius:999px;background:rgba(5,5,5,.92);color:#fff;
-  font-size:16px;font-weight:600;letter-spacing:-.02em;
-  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 24px rgba(0,0,0,.12);
-  transition:transform .18s var(--ease), opacity .18s, background .25s ease, box-shadow .25s ease;
-  opacity:0;transform:translateY(12px);pointer-events:none;position:relative;overflow:hidden;
+.gg-line{
+  min-height:18px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:#a3a3a3;line-height:1.5;
 }
-.app.revealed .usar{animation:rise .65s var(--ease-out) .4s forwards}
-.app.ready .usar{pointer-events:auto}
-.usar:active{transform:scale(.97);opacity:.9}
-.usar:disabled{opacity:.45;pointer-events:none}
-.usar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.usar.success{background:#16a34a;box-shadow:0 8px 24px rgba(22,163,74,.28)}
-.usar .label-default{display:inline-flex;align-items:center;gap:10px}
-.usar .label-done{display:none}
-.usar.success .label-default{display:none}
-.usar.success .label-done{display:inline}
-.balance.done .usar{opacity:0;transform:scale(.95);pointer-events:none;height:0;min-height:0;padding:0;margin:0;overflow:hidden}
-
-.balance-sub{
-  margin-top:20px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--text-2);line-height:1.4;
-  transition:opacity .35s ease, transform .35s ease;
-  opacity:0;transform:translateY(10px);
-}
-.app.revealed .balance-sub{animation:rise .65s var(--ease-out) .55s forwards}
-.balance.done .balance-sub{opacity:0;transform:translateY(6px);height:0;margin:0;overflow:hidden}
-
-.beyond{
-  font-size:clamp(22px,6vw,28px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;
-  height:0;overflow:hidden;
-}
-.balance.done .beyond{
-  height:auto;overflow:visible;
-  animation:rise .7s var(--spring) .15s forwards;
-  pointer-events:auto;
+.gg-saldo{max-width:260px;margin-top:-10px;font-size:15px;line-height:1.45;letter-spacing:-.01em;color:var(--text-2)}
+.gg-fallback{
+  display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;
+  background:#fff;color:#171717;font-weight:600;font-size:15px;
 }
 
 .meta{
-  margin-top:36px;width:100%;max-width:280px;display:flex;flex-direction:column;gap:10px;
-  padding-top:20px;border-top:1px solid rgba(5,5,5,.1);opacity:0;transition:opacity .35s ease;
+  margin-top:48px;width:100%;max-width:280px;display:flex;flex-direction:column;gap:10px;
+  padding-top:20px;border-top:1px solid var(--line);opacity:0;
 }
 .app.revealed .meta{animation:fade .55s var(--ease-out) .7s forwards}
-.app.swept .meta{opacity:0 !important;pointer-events:none}
 .meta-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
 .meta-row span:first-child{color:var(--text-2);font-weight:500}
 .meta-row span:last-child{font-weight:600;letter-spacing:-.01em}
 .meta-row .status{display:inline-flex;align-items:center;gap:6px}
-.meta-row .status::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
+.meta-row .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
 
-.note{margin-top:18px;font-size:12px;color:var(--text-3);text-align:center;line-height:1.4;opacity:0;transition:opacity .35s ease}
+.note{margin-top:18px;font-size:12px;color:var(--text-3);text-align:center;line-height:1.4;opacity:0}
 .app.revealed .note{animation:fade .5s var(--ease-out) .85s forwards}
-.app.swept .note{opacity:0 !important}
-
-#sweep-canvas{
-  position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0;width:100%;height:100%;display:block;
-}
-#sweep-canvas.on{opacity:1}
 </style>
 </head>
 <body>
@@ -210,16 +169,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   </header>
   <main class="main">
     <div class="balance" id="balance">
-      <div class="balance-amount">$50.000</div>
-      <button type="button" class="usar" id="usar" disabled>
-        <span class="label-default">
-          Usar ahora
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="label-done">✓</span>
-      </button>
-      <p class="balance-sub">Hecho para durar</p>
-      <p class="beyond" id="beyond">Beyond Tattoos</p>
+      <!-- Lo reemplaza el botón de vidrio; si el script no carga, queda esto. -->
+      <div id="glass-root" data-amount="$50.000">
+        <div class="gg-wrap">
+          <p class="gg-amount">$50.000</p>
+          <a class="gg-fallback" id="fallback-link" href="#">Usar ahora</a>
+          <p class="gg-line">Hecho para durar</p>
+          <p class="gg-saldo">Tienes $50.000 de saldo disponible para tu próximo tatuaje</p>
+        </div>
+      </div>
     </div>
     <div class="meta">
       <div class="meta-row"><span>Vigencia</span><span>01 dic 2026 → 01 jun 2027</span></div>
@@ -229,8 +187,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   </main>
 </div>
 
-<canvas id="sweep-canvas"></canvas>
-
+<script src="/g/assets/glass.js?v=1" defer></script>
 <script>
 (function(){
   const intro = document.getElementById('intro');
@@ -238,17 +195,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   const slide = document.getElementById('slide');
   const handle = document.getElementById('slide-handle');
   const fill = document.getElementById('slide-fill');
-  const usar = document.getElementById('usar');
-  const balance = document.getElementById('balance');
-  const canvas = document.getElementById('sweep-canvas');
-  const ctx = canvas.getContext('2d');
+  const root = document.getElementById('glass-root');
 
   const WA = 'https://wa.me/56937669973?text=' + encodeURIComponent(
     'Hola Geremy, soy Geremy Monsalve y tengo la gift card de $50. Quiero usarla.'
   );
+  document.getElementById('fallback-link').href = WA;
 
-  const COLORS = ['#0a0a0c', '#1a1a1f', '#3a3a42', '#c8c8d0'];
-  let opened = false, ready = false, sweeping = false;
+  let opened = false;
+
+  function mountGlass(){
+    if (window.GiftGlass) {
+      window.GiftGlass.mount(root, {
+        amount: root.dataset.amount,
+        label: 'Usar ahora',
+        pending: 'Abriendo',
+        success: 'Listo',
+        idleLine: 'Hecho para durar',
+        doneLine: 'Beyond Tattoos',
+        saldo: function(a){ return 'Tienes ' + a + ' de saldo disponible para tu próximo tatuaje'; },
+        doneAfter: 1800,
+        onDone: function(){ window.location.href = WA; }
+      });
+      setTimeout(function(){ window.GiftGlass.enable(); }, 900);
+    } else {
+      // el script aún no cargó: reintenta; si nunca carga, queda el enlace simple a WhatsApp
+      setTimeout(mountGlass, 150);
+    }
+  }
 
   function openCard(){
     if (opened) return;
@@ -256,11 +230,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     intro.classList.add('hide');
     app.classList.add('show');
     requestAnimationFrame(function(){ app.classList.add('revealed'); });
-    setTimeout(function(){
-      ready = true;
-      app.classList.add('ready');
-      usar.disabled = false;
-    }, 900);
+    mountGlass();
   }
 
   const PAD = 4, HANDLE = 48;
@@ -298,111 +268,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   handle.addEventListener('pointermove', function(e){ onMove(e.clientX); });
   handle.addEventListener('pointerup', onUp);
   handle.addEventListener('pointercancel', onUp);
-
-  function resizeCanvas(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  function hexToRgb(h){
-    const n = parseInt(h.slice(1), 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-  const rgb = COLORS.map(hexToRgb);
-  function easeInOut(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-
-  function runSweep(originEl){
-    return new Promise(function(resolve){
-      resizeCanvas();
-      canvas.classList.add('on');
-      const rect = originEl.getBoundingClientRect();
-      const ox = rect.left + rect.width / 2;
-      const oy = rect.top + rect.height / 2;
-      const W = window.innerWidth, H = window.innerHeight;
-      const duration = 1450, t0 = performance.now();
-
-      app.classList.add('leaning');
-      setTimeout(function(){ app.classList.add('struck'); }, 780);
-
-      function frame(now){
-        const t = Math.min(1, (now - t0) / duration);
-        const p = easeInOut(t);
-        ctx.clearRect(0, 0, W, H);
-
-        const frontY = H + 80 - p * (H + 200);
-        const band = 140 + p * 40;
-        const maxR = Math.hypot(W, H) * 1.15;
-        const r = p * maxR;
-        const c0 = rgb[0], c1 = rgb[1], c2 = rgb[2], c3 = rgb[3];
-
-        const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, r);
-        g.addColorStop(0, 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',' + (0.55 * (1 - p * 0.3)) + ')');
-        g.addColorStop(0.35, 'rgba(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ',' + (0.45 * (1 - p * 0.2)) + ')');
-        g.addColorStop(0.65, 'rgba(' + c1[0] + ',' + c1[1] + ',' + c1[2] + ',0.35)');
-        g.addColorStop(1, 'rgba(' + c0[0] + ',' + c0[1] + ',' + c0[2] + ',0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W, H);
-
-        const bandGrad = ctx.createLinearGradient(0, frontY - band, 0, frontY + band * 0.4);
-        bandGrad.addColorStop(0, 'rgba(' + c0[0] + ',' + c0[1] + ',' + c0[2] + ',0)');
-        bandGrad.addColorStop(0.35, 'rgba(' + c1[0] + ',' + c1[1] + ',' + c1[2] + ',0.35)');
-        bandGrad.addColorStop(0.55, 'rgba(' + c2[0] + ',' + c2[1] + ',' + c2[2] + ',0.55)');
-        bandGrad.addColorStop(0.72, 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',0.4)');
-        bandGrad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = bandGrad;
-        ctx.fillRect(0, frontY - band, W, band * 1.5);
-
-        if (p > 0.15 && p < 0.92){
-          ctx.globalAlpha = 0.55 * (1 - Math.abs(p - 0.55) * 1.6);
-          for (let i = 0; i < 18; i++){
-            const sx = (Math.sin(i * 12.9898 + p * 4) * 0.5 + 0.5) * W;
-            const sy = frontY - 20 - (i % 7) * 14 - p * 30;
-            ctx.beginPath();
-            ctx.fillStyle = i % 2 ? '#fff' : 'rgba(200,200,210,0.9)';
-            ctx.arc(sx, sy, 1.2 + (i % 3), 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-        }
-
-        if (t < 1) requestAnimationFrame(frame);
-        else {
-          canvas.style.transition = 'opacity .35s ease';
-          canvas.style.opacity = '0';
-          setTimeout(function(){
-            canvas.classList.remove('on');
-            canvas.style.opacity = '';
-            canvas.style.transition = '';
-            ctx.clearRect(0, 0, W, H);
-            app.classList.remove('leaning', 'struck');
-            resolve();
-          }, 360);
-        }
-      }
-      requestAnimationFrame(frame);
-    });
-  }
-
-  usar.addEventListener('click', function(){
-    if (!ready || sweeping) return;
-    sweeping = true;
-    usar.disabled = true;
-    usar.classList.add('success');
-
-    new Promise(function(r){ setTimeout(r, 420); })
-      .then(function(){ return runSweep(usar); })
-      .then(function(){
-        app.classList.add('swept');
-        balance.classList.add('done');
-        setTimeout(function(){ window.location.href = WA; }, 1100);
-      });
-  });
 })();
 </script>
 </body>
