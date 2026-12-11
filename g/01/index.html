@@ -22,6 +22,7 @@
   --soft:#f5f5f7;
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-out:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
   --pad:22px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -37,11 +38,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 
 /* ─── INTRO ─── */
 .intro{
-  position:fixed;inset:0;z-index:30;
+  position:fixed;inset:0;z-index:40;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:var(--bg);
   padding:var(--pad);
-  transition:opacity .7s var(--ease-out), visibility .7s;
+  transition:opacity .65s var(--ease-out), visibility .65s;
 }
 .intro.hide{
   opacity:0;visibility:hidden;pointer-events:none;
@@ -50,29 +51,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   width:56px;height:56px;border:1.5px solid var(--text);
   border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-size:22px;font-weight:700;letter-spacing:-.03em;
-  margin-bottom:36px;
-  opacity:0;transform:translateY(12px) scale(.96);
-  animation:rise .9s var(--ease-out) .15s forwards;
+  margin-bottom:32px;
+  opacity:0;transform:translateY(14px) scale(.94);
+  animation:rise .85s var(--ease-out) .12s forwards;
 }
 .intro-hello{
   font-size:clamp(28px,7vw,36px);font-weight:700;letter-spacing:-.035em;
   text-align:center;line-height:1.15;
   opacity:0;transform:translateY(14px);
-  animation:rise .9s var(--ease-out) .35s forwards;
+  animation:rise .85s var(--ease-out) .32s forwards;
 }
 .intro-sub{
-  margin-top:14px;font-size:16px;font-weight:400;color:var(--text-2);
+  margin-top:12px;font-size:16px;font-weight:400;color:var(--text-2);
   text-align:center;letter-spacing:-.01em;line-height:1.4;
   max-width:280px;
   opacity:0;transform:translateY(12px);
-  animation:rise .9s var(--ease-out) .55s forwards;
+  animation:rise .85s var(--ease-out) .5s forwards;
+}
+.intro-for{
+  margin-top:28px;
+  font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-3);
+  opacity:0;transform:translateY(8px);
+  animation:rise .8s var(--ease-out) .72s forwards;
 }
 .intro-cta{
-  margin-top:48px;
+  margin-top:40px;
   font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   color:var(--text-2);
   opacity:0;
-  animation:fade .8s var(--ease-out) 1.1s forwards;
+  animation:fade .7s var(--ease-out) 1.15s forwards, softPulse 2.4s ease-in-out 1.6s infinite;
 }
 .intro-cta span{
   display:inline-block;
@@ -86,21 +94,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 @keyframes fade{
   to{opacity:1}
 }
+@keyframes softPulse{
+  0%,100%{opacity:.55}
+  50%{opacity:1}
+}
 
 /* ─── APP ─── */
 .app{
   min-height:100dvh;display:flex;flex-direction:column;
-  opacity:0;transform:translateY(18px);
-  transition:opacity .75s var(--ease-out), transform .75s var(--ease-out);
+  opacity:0;
   pointer-events:none;
 }
 .app.show{
-  opacity:1;transform:translateY(0);pointer-events:auto;
+  opacity:1;pointer-events:auto;
 }
 
 .top{
   padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 14px;
   display:flex;justify-content:space-between;align-items:center;
+  opacity:0;transform:translateY(-8px);
+}
+.app.revealed .top{
+  animation:rise .6s var(--ease-out) .05s forwards;
 }
 .top a{
   font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
@@ -118,26 +133,41 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 
 .kicker{
   font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--text-2);margin-bottom:24px;text-align:center;
+  color:var(--text-2);margin-bottom:20px;text-align:center;
   opacity:0;transform:translateY(10px);
 }
-.app.show .kicker{
-  animation:rise .7s var(--ease-out) .15s forwards;
+.app.revealed .kicker{
+  animation:rise .65s var(--ease-out) .12s forwards;
 }
 
-/* 3D Card */
-.card-perspective{
-  perspective:1100px;
+/* ─── CARD STAGE (unwrap ritual) ─── */
+.card-stage{
+  position:relative;
   width:min(100%,340px);
   aspect-ratio:1.586;
-  margin:0 auto 32px;
-  opacity:0;transform:translateY(20px) scale(.97);
+  margin:0 auto 28px;
+  perspective:1200px;
 }
-.app.show .card-perspective{
-  animation:cardIn 1s var(--ease-out) .25s forwards;
+
+.card-wrap{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+  transition:transform 1.05s var(--spring), opacity .4s ease, filter .4s ease;
 }
-@keyframes cardIn{
-  to{opacity:1;transform:translateY(0) scale(1)}
+
+/* Closed state: smaller, slightly tilted, dimmed */
+.card-wrap.closed{
+  transform:scale(.72) rotateY(-18deg) translateY(12px);
+  opacity:.55;
+  filter:blur(.4px);
+  pointer-events:none;
+}
+
+.card-wrap.open{
+  transform:scale(1) rotateY(0) translateY(0);
+  opacity:1;
+  filter:none;
 }
 
 .credit-card{
@@ -157,9 +187,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 }
 .credit-card:active{cursor:grabbing}
 
+/* Subtle idle float when open */
+.card-wrap.open .credit-card{
+  animation:idleFloat 5.5s ease-in-out 1.2s infinite;
+}
+@keyframes idleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+
 .hologram-layer{
   position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.2) 30%,transparent 42%);
+  background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.22) 30%,transparent 42%);
   background-size:280% 280%;
   background-position:50% 50%;
   z-index:2;mix-blend-mode:overlay;pointer-events:none;
@@ -183,6 +222,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .amount{
   font-size:clamp(26px,7.5vw,32px);font-weight:700;letter-spacing:-.03em;
   line-height:1;
+  opacity:0;transform:scale(.92);
+}
+.card-wrap.open .amount{
+  animation:amountPop .7s var(--spring) .35s forwards;
+}
+@keyframes amountPop{
+  to{opacity:1;transform:scale(1)}
 }
 
 .card-mid{
@@ -195,7 +241,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 }
 .card-mid .for{
   font-size:15px;font-weight:500;letter-spacing:-.01em;
-  opacity:.92;
+  opacity:0;transform:translateY(6px);
+}
+.card-wrap.open .for{
+  animation:rise .55s var(--ease-out) .5s forwards;
 }
 
 .card-bottom{
@@ -211,12 +260,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   opacity:.35;text-align:right;line-height:1.35;
 }
 
+/* Tap hint over closed card */
+.unwrap-hint{
+  position:absolute;inset:0;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+  transition:opacity .4s ease;
+}
+.unwrap-hint.hide{opacity:0}
+.unwrap-hint span{
+  font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-2);
+  background:rgba(255,255,255,.92);
+  padding:10px 16px;border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,.08);
+  animation:softPulse 2s ease-in-out infinite;
+}
+
 .copy{
   text-align:center;width:100%;
-  opacity:0;transform:translateY(12px);
+  opacity:0;transform:translateY(14px);
 }
-.app.show .copy{
-  animation:rise .7s var(--ease-out) .45s forwards;
+.app.revealed .copy{
+  animation:rise .7s var(--ease-out) .55s forwards;
 }
 .copy h1{
   font-size:clamp(22px,5.5vw,28px);font-weight:700;letter-spacing:-.03em;
@@ -224,19 +290,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 }
 .copy p.lead{
   font-size:15px;font-weight:400;line-height:1.45;color:var(--text-2);
-  max-width:300px;margin:0 auto 26px;
+  max-width:300px;margin:0 auto 24px;
 }
 
 .meta{
   display:flex;flex-direction:column;gap:11px;
-  width:100%;max-width:320px;margin:0 auto 28px;
+  width:100%;max-width:320px;margin:0 auto 22px;
   padding:16px 0;
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
-  opacity:0;transform:translateY(10px);
+  opacity:0;transform:translateY(12px);
 }
-.app.show .meta{
-  animation:rise .7s var(--ease-out) .55s forwards;
+.app.revealed .meta{
+  animation:rise .7s var(--ease-out) .68s forwards;
 }
 .meta-row{
   display:flex;justify-content:space-between;align-items:baseline;
@@ -244,6 +310,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 }
 .meta-row span:first-child{color:var(--text-2);font-weight:500}
 .meta-row span:last-child{font-weight:600;letter-spacing:-.01em}
+.meta-row .status{
+  display:inline-flex;align-items:center;gap:6px;
+}
+.meta-row .status::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#22c55e;
+  box-shadow:0 0 0 0 rgba(34,197,94,.5);
+  animation:statusPulse 2s ease-out 1.1s 1;
+}
+@keyframes statusPulse{
+  0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}
+  70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
+  100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+}
 
 .cta{
   display:flex;align-items:center;justify-content:center;
@@ -251,21 +330,53 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   background:var(--text);color:#fff;
   border-radius:12px;
   font-size:16px;font-weight:700;letter-spacing:-.02em;
-  transition:opacity .2s,transform .2s;
-  opacity:0;transform:translateY(10px);
+  transition:transform .18s var(--ease), opacity .18s;
+  opacity:0;transform:translateY(12px);
 }
-.app.show .cta{
-  animation:rise .7s var(--ease-out) .65s forwards;
+.app.revealed .cta{
+  animation:rise .7s var(--ease-out) .8s forwards;
 }
-.cta:active{opacity:.85;transform:scale(.98)}
+.cta:active{transform:scale(.97);opacity:.9}
+
+.how{
+  margin-top:18px;width:100%;max-width:320px;
+  opacity:0;
+}
+.app.revealed .how{
+  animation:fade .6s var(--ease-out) .95s forwards;
+}
+.how-toggle{
+  width:100%;
+  font-size:13px;font-weight:600;letter-spacing:-.01em;
+  color:var(--text-2);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 0;
+}
+.how-toggle svg{
+  width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;
+  transition:transform .3s var(--ease);
+}
+.how.open .how-toggle svg{transform:rotate(180deg)}
+.how-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s var(--ease), opacity .3s ease;
+  opacity:0;
+}
+.how.open .how-body{
+  max-height:120px;opacity:1;
+}
+.how-body p{
+  font-size:13px;line-height:1.5;color:var(--text-2);
+  text-align:center;padding:4px 4px 8px;
+}
 
 .note{
-  margin-top:18px;font-size:12px;color:var(--text-3);text-align:center;
+  margin-top:14px;font-size:12px;color:var(--text-3);text-align:center;
   line-height:1.4;
   opacity:0;
 }
-.app.show .note{
-  animation:fade .7s var(--ease-out) .75s forwards;
+.app.revealed .note{
+  animation:fade .6s var(--ease-out) 1.05s forwards;
 }
 
 .footer{
@@ -275,8 +386,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   color:var(--text-3);
   opacity:0;
 }
-.app.show .footer{
-  animation:fade .6s var(--ease-out) .85s forwards;
+.app.revealed .footer{
+  animation:fade .55s var(--ease-out) 1.1s forwards;
 }
 </style>
 </head>
@@ -286,8 +397,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 <section class="intro" id="intro" role="button" tabindex="0" aria-label="Continuar">
   <div class="intro-mark">G</div>
   <p class="intro-hello">Hola, Geremy</p>
-  <p class="intro-sub">Tienes una gift card lista para usar.</p>
-  <p class="intro-cta"><span>Toca para continuar</span></p>
+  <p class="intro-sub">Tu gift card está lista.</p>
+  <p class="intro-for">Esta es para ti</p>
+  <p class="intro-cta"><span>Toca para abrir</span></p>
 </section>
 
 <!-- CONTENT -->
@@ -300,23 +412,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   <main class="main">
     <p class="kicker">Tarjeta de regalo</p>
 
-    <div class="card-perspective">
-      <div class="credit-card" id="credit-card">
-        <div class="hologram-layer" id="hologram"></div>
-        <div class="card-inner">
-          <div class="card-top">
-            <div class="logo-g">G</div>
-            <div class="amount">$50</div>
-          </div>
-          <div class="card-mid">
-            <div class="title">Gift Card ©</div>
-            <div class="for" id="recipient">Geremy Monsalve</div>
-          </div>
-          <div class="card-bottom">
-            <div class="tag">Lista para usar</div>
-            <div class="chip-label">Chip inteligente<br>integrado</div>
+    <div class="card-stage" id="card-stage">
+      <div class="card-wrap closed" id="card-wrap">
+        <div class="credit-card" id="credit-card">
+          <div class="hologram-layer" id="hologram"></div>
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="logo-g">G</div>
+              <div class="amount">$50</div>
+            </div>
+            <div class="card-mid">
+              <div class="title">Gift Card ©</div>
+              <div class="for" id="recipient">Geremy Monsalve</div>
+            </div>
+            <div class="card-bottom">
+              <div class="tag">Lista para usar</div>
+              <div class="chip-label">Chip inteligente<br>integrado</div>
+            </div>
           </div>
         </div>
+      </div>
+      <div class="unwrap-hint" id="unwrap-hint">
+        <span>Toca para abrir</span>
       </div>
     </div>
 
@@ -336,11 +453,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       </div>
       <div class="meta-row">
         <span>Estado</span>
-        <span>Activa</span>
+        <span class="status">Activa</span>
       </div>
     </div>
 
     <a class="cta" id="cta" href="https://wa.me/56937669973?text=Hola%20Geremy%2C%20soy%20Geremy%20Monsalve%20y%20tengo%20la%20gift%20card%20de%20%2450.%20Quiero%20usarla.">Escribir por WhatsApp</a>
+
+    <div class="how" id="how">
+      <button type="button" class="how-toggle" id="how-toggle" aria-expanded="false">
+        ¿Cómo la uso?
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="how-body">
+        <p>Escríbeme por WhatsApp con esta tarjeta. Coordinamos día y diseño. El valor se descuenta de tu sesión.</p>
+      </div>
+    </div>
+
     <p class="note">Válida por 6 meses · No transferible · Solo para sesiones conmigo</p>
   </main>
 
@@ -351,22 +479,54 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 (function(){
   const intro = document.getElementById('intro');
   const app = document.getElementById('app');
+  const cardWrap = document.getElementById('card-wrap');
+  const cardStage = document.getElementById('card-stage');
+  const unwrapHint = document.getElementById('unwrap-hint');
+  const how = document.getElementById('how');
+  const howToggle = document.getElementById('how-toggle');
 
-  function openCard(){
-    if (intro.classList.contains('hide')) return;
+  let phase = 0; // 0 intro, 1 card closed, 2 fully revealed
+
+  function goToCard(){
+    if (phase > 0) return;
+    phase = 1;
     intro.classList.add('hide');
     app.classList.add('show');
+    // Card stays closed until second interaction or short delay
+    setTimeout(function(){
+      if (phase === 1) unwrap();
+    }, 1600);
   }
 
-  intro.addEventListener('click', openCard);
+  function unwrap(){
+    if (phase >= 2) return;
+    phase = 2;
+    cardWrap.classList.remove('closed');
+    cardWrap.classList.add('open');
+    unwrapHint.classList.add('hide');
+    app.classList.add('revealed');
+  }
+
+  intro.addEventListener('click', goToCard);
   intro.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goToCard(); }
   });
 
-  // Auto-advance after a soft pause (Apple-like)
-  setTimeout(openCard, 2800);
+  // Second ritual: tap the closed card to open
+  cardStage.addEventListener('click', function(){
+    if (phase === 1) unwrap();
+  });
 
-  // 3D tilt
+  // Auto from intro if user doesn't tap
+  setTimeout(goToCard, 3200);
+
+  // How accordion
+  howToggle.addEventListener('click', function(){
+    const open = how.classList.toggle('open');
+    howToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 3D tilt (only when open)
   const card = document.getElementById('credit-card');
   const hologram = document.getElementById('hologram');
   if (!card) return;
@@ -375,13 +535,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   function updateRect(){ rect = card.getBoundingClientRect(); }
 
   function applyTilt(clientX, clientY){
+    if (phase < 2) return;
     if (!rect) updateRect();
     const x = clientX - rect.left;
     const y = clientY - rect.top;
     const cx = rect.width / 2;
     const cy = rect.height / 2;
-    const rotateX = ((y - cy) / cy) * -14;
-    const rotateY = ((x - cx) / cx) * 14;
+    const rotateX = ((y - cy) / cy) * -12;
+    const rotateY = ((x - cx) / cx) * 12;
     card.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
     hologram.style.backgroundPosition = ((x / rect.width) * 100) + '% ' + ((y / rect.height) * 100) + '%';
   }
@@ -389,7 +550,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   function resetTilt(){
     card.style.transition = 'transform .5s ease';
     hologram.style.transition = 'background-position .5s ease';
-    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    card.style.transform = '';
     hologram.style.backgroundPosition = '50% 50%';
   }
 
@@ -398,11 +559,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     hologram.style.transition = 'none';
   }
 
-  card.addEventListener('mouseenter', function(){ updateRect(); clearTransition(); });
+  card.addEventListener('mouseenter', function(){ if (phase>=2){ updateRect(); clearTransition(); }});
   card.addEventListener('mousemove', function(e){ applyTilt(e.clientX, e.clientY); });
   card.addEventListener('mouseleave', resetTilt);
 
-  card.addEventListener('touchstart', function(){ updateRect(); clearTransition(); }, {passive:true});
+  card.addEventListener('touchstart', function(){ if (phase>=2){ updateRect(); clearTransition(); }}, {passive:true});
   card.addEventListener('touchmove', function(e){
     if (e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
   }, {passive:true});
