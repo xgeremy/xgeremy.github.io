@@ -18,23 +18,86 @@
   --text:#050505;
   --text-2:#86868b;
   --text-3:#a1a1a6;
-  --line:rgba(5,5,5,.14);
-  --soft:#f2f2f3;
+  --line:rgba(5,5,5,.12);
+  --soft:#f5f5f7;
   --ease:cubic-bezier(.16,1,.3,1);
-  --pad:20px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --pad:22px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html{-webkit-text-size-adjust:100%;background:var(--bg);height:100%}
 body{
   font-family:var(--font);background:var(--bg);color:var(--text);
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   -webkit-tap-highlight-color:transparent;min-height:100dvh;
-  display:flex;flex-direction:column;
+  overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none}
 
-/* Top bar */
+/* ─── INTRO ─── */
+.intro{
+  position:fixed;inset:0;z-index:30;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--bg);
+  padding:var(--pad);
+  transition:opacity .7s var(--ease-out), visibility .7s;
+}
+.intro.hide{
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+.intro-mark{
+  width:56px;height:56px;border:1.5px solid var(--text);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;letter-spacing:-.03em;
+  margin-bottom:36px;
+  opacity:0;transform:translateY(12px) scale(.96);
+  animation:rise .9s var(--ease-out) .15s forwards;
+}
+.intro-hello{
+  font-size:clamp(28px,7vw,36px);font-weight:700;letter-spacing:-.035em;
+  text-align:center;line-height:1.15;
+  opacity:0;transform:translateY(14px);
+  animation:rise .9s var(--ease-out) .35s forwards;
+}
+.intro-sub{
+  margin-top:14px;font-size:16px;font-weight:400;color:var(--text-2);
+  text-align:center;letter-spacing:-.01em;line-height:1.4;
+  max-width:280px;
+  opacity:0;transform:translateY(12px);
+  animation:rise .9s var(--ease-out) .55s forwards;
+}
+.intro-cta{
+  margin-top:48px;
+  font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-2);
+  opacity:0;
+  animation:fade .8s var(--ease-out) 1.1s forwards;
+}
+.intro-cta span{
+  display:inline-block;
+  border-bottom:1px solid currentColor;
+  padding-bottom:2px;
+}
+
+@keyframes rise{
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes fade{
+  to{opacity:1}
+}
+
+/* ─── APP ─── */
+.app{
+  min-height:100dvh;display:flex;flex-direction:column;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .75s var(--ease-out), transform .75s var(--ease-out);
+  pointer-events:none;
+}
+.app.show{
+  opacity:1;transform:translateY(0);pointer-events:auto;
+}
+
 .top{
   padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 14px;
   display:flex;justify-content:space-between;align-items:center;
@@ -47,33 +110,44 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 }
 
-/* Main */
 .main{
   flex:1;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;padding:12px var(--pad) 40px;
+  justify-content:center;padding:8px var(--pad) 36px;
   max-width:520px;margin:0 auto;width:100%;
 }
 
 .kicker{
-  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--text-2);margin-bottom:28px;text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-2);margin-bottom:24px;text-align:center;
+  opacity:0;transform:translateY(10px);
+}
+.app.show .kicker{
+  animation:rise .7s var(--ease-out) .15s forwards;
 }
 
 /* 3D Card */
 .card-perspective{
-  perspective:1000px;
-  width:min(100%,360px);
+  perspective:1100px;
+  width:min(100%,340px);
   aspect-ratio:1.586;
-  margin:0 auto 36px;
+  margin:0 auto 32px;
+  opacity:0;transform:translateY(20px) scale(.97);
 }
+.app.show .card-perspective{
+  animation:cardIn 1s var(--ease-out) .25s forwards;
+}
+@keyframes cardIn{
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
 .credit-card{
   position:relative;width:100%;height:100%;
-  background:linear-gradient(145deg,#0a0a0a 0%,#1a1a1a 50%,#0d0d0d 100%);
+  background:linear-gradient(145deg,#0a0a0a 0%,#1c1c1c 45%,#0d0d0d 100%);
   border-radius:16px;
   box-shadow:
-    0 24px 48px -12px rgba(0,0,0,.45),
-    0 8px 16px -8px rgba(0,0,0,.3),
-    inset 0 1px 0 rgba(255,255,255,.08);
+    0 28px 56px -14px rgba(0,0,0,.42),
+    0 10px 20px -10px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.07);
   transform-style:preserve-3d;
   will-change:transform;
   overflow:hidden;
@@ -85,7 +159,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 
 .hologram-layer{
   position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.22) 32%,transparent 44%);
+  background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.2) 30%,transparent 42%);
   background-size:280% 280%;
   background-position:50% 50%;
   z-index:2;mix-blend-mode:overlay;pointer-events:none;
@@ -102,12 +176,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   transform:translateZ(28px);
 }
 .logo-g{
-  width:36px;height:36px;border:1.5px solid rgba(255,255,255,.85);
+  width:34px;height:34px;border:1.5px solid rgba(255,255,255,.85);
   border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:15px;font-weight:700;letter-spacing:-.02em;
+  font-size:14px;font-weight:700;letter-spacing:-.02em;
 }
 .amount{
-  font-size:clamp(28px,8vw,34px);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(26px,7.5vw,32px);font-weight:700;letter-spacing:-.03em;
   line-height:1;
 }
 
@@ -116,15 +190,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   margin:auto 0;
 }
 .card-mid .title{
-  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  opacity:.55;margin-bottom:6px;
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  opacity:.5;margin-bottom:6px;
 }
 .card-mid .for{
   font-size:15px;font-weight:500;letter-spacing:-.01em;
-  opacity:.9;
-}
-.card-mid .for.empty{
-  opacity:.35;font-style:normal;
+  opacity:.92;
 }
 
 .card-bottom{
@@ -133,16 +204,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 }
 .card-bottom .tag{
   font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  opacity:.45;
+  opacity:.4;
 }
 .card-bottom .chip-label{
   font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-  opacity:.4;text-align:right;
+  opacity:.35;text-align:right;line-height:1.35;
 }
 
-/* Copy */
 .copy{
   text-align:center;width:100%;
+  opacity:0;transform:translateY(12px);
+}
+.app.show .copy{
+  animation:rise .7s var(--ease-out) .45s forwards;
 }
 .copy h1{
   font-size:clamp(22px,5.5vw,28px);font-weight:700;letter-spacing:-.03em;
@@ -150,15 +224,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 }
 .copy p.lead{
   font-size:15px;font-weight:400;line-height:1.45;color:var(--text-2);
-  max-width:320px;margin:0 auto 28px;
+  max-width:300px;margin:0 auto 26px;
 }
 
 .meta{
-  display:flex;flex-direction:column;gap:10px;
-  width:100%;max-width:340px;margin:0 auto 32px;
-  padding:18px 0;
+  display:flex;flex-direction:column;gap:11px;
+  width:100%;max-width:320px;margin:0 auto 28px;
+  padding:16px 0;
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
+  opacity:0;transform:translateY(10px);
+}
+.app.show .meta{
+  animation:rise .7s var(--ease-out) .55s forwards;
 }
 .meta-row{
   display:flex;justify-content:space-between;align-items:baseline;
@@ -169,88 +247,126 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 
 .cta{
   display:flex;align-items:center;justify-content:center;
-  width:100%;max-width:340px;min-height:54px;margin:0 auto;
+  width:100%;max-width:320px;min-height:52px;margin:0 auto;
   background:var(--text);color:#fff;
   border-radius:12px;
   font-size:16px;font-weight:700;letter-spacing:-.02em;
   transition:opacity .2s,transform .2s;
+  opacity:0;transform:translateY(10px);
+}
+.app.show .cta{
+  animation:rise .7s var(--ease-out) .65s forwards;
 }
 .cta:active{opacity:.85;transform:scale(.98)}
-.cta.disabled{
-  background:var(--soft);color:var(--text-3);pointer-events:none;
-}
 
 .note{
-  margin-top:20px;font-size:12px;color:var(--text-3);text-align:center;
+  margin-top:18px;font-size:12px;color:var(--text-3);text-align:center;
   line-height:1.4;
+  opacity:0;
+}
+.app.show .note{
+  animation:fade .7s var(--ease-out) .75s forwards;
 }
 
 .footer{
-  padding:16px var(--pad) calc(20px + env(safe-area-inset-bottom,0px));
+  padding:14px var(--pad) calc(18px + env(safe-area-inset-bottom,0px));
   text-align:center;
   font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
   color:var(--text-3);
+  opacity:0;
+}
+.app.show .footer{
+  animation:fade .6s var(--ease-out) .85s forwards;
 }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <a href="/">← XGEREMY</a>
-  <span class="mark">Gift Card</span>
-</header>
+<!-- INTRO -->
+<section class="intro" id="intro" role="button" tabindex="0" aria-label="Continuar">
+  <div class="intro-mark">G</div>
+  <p class="intro-hello">Hola, Geremy</p>
+  <p class="intro-sub">Tienes una gift card lista para usar.</p>
+  <p class="intro-cta"><span>Toca para continuar</span></p>
+</section>
 
-<main class="main">
-  <p class="kicker">Tarjeta de regalo</p>
+<!-- CONTENT -->
+<div class="app" id="app">
+  <header class="top">
+    <a href="/">← XGEREMY</a>
+    <span class="mark">Gift Card</span>
+  </header>
 
-  <div class="card-perspective">
-    <div class="credit-card" id="credit-card">
-      <div class="hologram-layer" id="hologram"></div>
-      <div class="card-inner">
-        <div class="card-top">
-          <div class="logo-g">G</div>
-          <div class="amount">$50</div>
-        </div>
-        <div class="card-mid">
-          <div class="title">Gift Card ©</div>
-          <div class="for" id="recipient">Geremy Monsalve</div>
-        </div>
-        <div class="card-bottom">
-          <div class="tag">Lista para usar</div>
-          <div class="chip-label">Chip inteligente<br>integrado</div>
+  <main class="main">
+    <p class="kicker">Tarjeta de regalo</p>
+
+    <div class="card-perspective">
+      <div class="credit-card" id="credit-card">
+        <div class="hologram-layer" id="hologram"></div>
+        <div class="card-inner">
+          <div class="card-top">
+            <div class="logo-g">G</div>
+            <div class="amount">$50</div>
+          </div>
+          <div class="card-mid">
+            <div class="title">Gift Card ©</div>
+            <div class="for" id="recipient">Geremy Monsalve</div>
+          </div>
+          <div class="card-bottom">
+            <div class="tag">Lista para usar</div>
+            <div class="chip-label">Chip inteligente<br>integrado</div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="copy">
-    <h1>Tu sesión te espera</h1>
-    <p class="lead">Esta gift card cubre $50.000 CLP en una sesión de tatuaje conmigo.</p>
-  </div>
-
-  <div class="meta">
-    <div class="meta-row">
-      <span>Valor</span>
-      <span>$50.000 CLP</span>
+    <div class="copy">
+      <h1>Tu sesión te espera</h1>
+      <p class="lead">Esta gift card cubre $50.000 CLP en una sesión de tatuaje conmigo.</p>
     </div>
-    <div class="meta-row">
-      <span>Vigencia</span>
-      <span>01 dic 2026 → 01 jun 2027</span>
-    </div>
-    <div class="meta-row">
-      <span>Estado</span>
-      <span id="status">Activa</span>
-    </div>
-  </div>
 
-  <a class="cta" id="cta" href="https://wa.me/56937669973?text=Hola%20Geremy%2C%20soy%20Geremy%20Monsalve%20y%20tengo%20la%20gift%20card%20de%20%2450.%20Quiero%20usarla.">Escribir por WhatsApp</a>
-  <p class="note">Válida por 6 meses · No transferible · Solo para sesiones conmigo</p>
-</main>
+    <div class="meta">
+      <div class="meta-row">
+        <span>Valor</span>
+        <span>$50.000 CLP</span>
+      </div>
+      <div class="meta-row">
+        <span>Vigencia</span>
+        <span>01 dic 2026 → 01 jun 2027</span>
+      </div>
+      <div class="meta-row">
+        <span>Estado</span>
+        <span>Activa</span>
+      </div>
+    </div>
 
-<footer class="footer">XGEREMY™ · Viña del Mar</footer>
+    <a class="cta" id="cta" href="https://wa.me/56937669973?text=Hola%20Geremy%2C%20soy%20Geremy%20Monsalve%20y%20tengo%20la%20gift%20card%20de%20%2450.%20Quiero%20usarla.">Escribir por WhatsApp</a>
+    <p class="note">Válida por 6 meses · No transferible · Solo para sesiones conmigo</p>
+  </main>
+
+  <footer class="footer">XGEREMY™ · Viña del Mar</footer>
+</div>
 
 <script>
 (function(){
+  const intro = document.getElementById('intro');
+  const app = document.getElementById('app');
+
+  function openCard(){
+    if (intro.classList.contains('hide')) return;
+    intro.classList.add('hide');
+    app.classList.add('show');
+  }
+
+  intro.addEventListener('click', openCard);
+  intro.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
+  });
+
+  // Auto-advance after a soft pause (Apple-like)
+  setTimeout(openCard, 2800);
+
+  // 3D tilt
   const card = document.getElementById('credit-card');
   const hologram = document.getElementById('hologram');
   if (!card) return;
@@ -267,9 +383,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     const rotateX = ((y - cy) / cy) * -14;
     const rotateY = ((x - cx) / cx) * 14;
     card.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
-    const bgX = (x / rect.width) * 100;
-    const bgY = (y / rect.height) * 100;
-    hologram.style.backgroundPosition = bgX + '% ' + bgY + '%';
+    hologram.style.backgroundPosition = ((x / rect.width) * 100) + '% ' + ((y / rect.height) * 100) + '%';
   }
 
   function resetTilt(){
@@ -284,23 +398,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     hologram.style.transition = 'none';
   }
 
-  card.addEventListener('mouseenter', function(){
-    updateRect();
-    clearTransition();
-  });
-  card.addEventListener('mousemove', function(e){
-    applyTilt(e.clientX, e.clientY);
-  });
+  card.addEventListener('mouseenter', function(){ updateRect(); clearTransition(); });
+  card.addEventListener('mousemove', function(e){ applyTilt(e.clientX, e.clientY); });
   card.addEventListener('mouseleave', resetTilt);
 
-  // Touch
-  card.addEventListener('touchstart', function(e){
-    updateRect();
-    clearTransition();
-  }, {passive:true});
+  card.addEventListener('touchstart', function(){ updateRect(); clearTransition(); }, {passive:true});
   card.addEventListener('touchmove', function(e){
-    if (!e.touches[0]) return;
-    applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+    if (e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
   }, {passive:true});
   card.addEventListener('touchend', resetTilt);
   card.addEventListener('touchcancel', resetTilt);
